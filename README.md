@@ -4,8 +4,6 @@ A self-contained, offline single-file HTML web app for designing, validating, vi
 
 Zero servers, zero external libraries, and zero API calls—everything runs locally in your browser.
 
-**Live App:** `https://<your-username>.github.io/enarsi-lab-studio/`
-
 ## Features
 
 - **Environment Profile:** Configure your exact EVE-NG Cisco IOL Layer 3 and optional c7200 image/template names, IOS releases, and regex patterns for allowed physical and loopback interface names.
