@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENARSI Lab Studio</title>
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --surface-alt: #eef3f6;
+      --text: #0f2027;
+      --muted: #526470;
+      --border: #cbd7df;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #e6f4f1;
+      --blue-teal: #0e7490;
+      --pass: #15803d;
+      --pass-bg: #dcfce7;
+      --fail: #b91c1c;
+      --fail-bg: #fee2e2;
+      --warn: #a16207;
+      --warn-bg: #fef9c3;
+      --nc: #475569;
+      --nc-bg: #e2e8f0;
+      --radius: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1318;
+      --surface: #132028;
+      --surface-alt: #192a34;
+      --text: #e6f0f5;
+      --muted: #98b0be;
+      --border: #28404e;
+      --accent: #2dd4bf;
+      --accent-hover: #14b8a6;
+      --accent-soft: #113236;
+      --blue-teal: #22d3ee;
+      --pass: #4ade80;
+      --pass-bg: #143622;
+      --fail: #f87171;
+      --fail-bg: #3b181c;
+      --warn: #facc15;
+      --warn-bg: #382e10;
+      --nc: #94a3b8;
+      --nc-bg: #24323d;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.5; }
+    body { padding-bottom: 4rem; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 0.75rem; }
+    header.app-header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+    }
+    .header-inner {
+      max-width: 980px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; color: var(--accent); letter-spacing: -0.01em; }
+    .brand p { margin: 0.1rem 0 0; font-size: 0.82rem; color: var(--muted); }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-pass { background: var(--pass-bg); color: var(--pass); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-nc { background: var(--nc-bg); color: var(--nc); }
+
+    .notice {
+      border-radius: var(--radius); padding: 0.75rem 0.9rem; margin: 0.6rem 0;
+      border: 1px solid var(--border); background: var(--surface-alt); font-size: 0.9rem;
+    }
+    .notice-warn { background: var(--warn-bg); color: var(--text); border-color: var(--warn); }
+    .notice-fail { background: var(--fail-bg); color: var(--text); border-color: var(--fail); }
+    .notice-pass { background: var(--pass-bg); color: var(--text); border-color: var(--pass); }
+
+    details.section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      margin: 0.75rem 0; overflow: hidden;
+    }
+    details.section > summary {
+      list-style: none; cursor: pointer; padding: 0.95rem 1.1rem;
+      font-weight: 700; font-size: 1.02rem; display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface); user-select: none; min-height: 48px;
+    }
+    details.section > summary::-webkit-details-marker { display: none; }
+    details.section > summary::after { content: "▾"; font-size: 1rem; color: var(--muted); }
+    details.section:not([open]) > summary::after { content: "▸"; }
+    .section-body { padding: 0.25rem 1.1rem 1.15rem; border-top: 1px solid var(--border); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; margin: 0.55rem 0; }
+    label { font-size: 0.9rem; font-weight: 600; }
+    .hint { font-size: 0.8rem; color: var(--muted); }
+
+    input[type="text"], input[type="date"], input[type="number"], select, textarea {
+      width: 100%; min-height: 44px; padding: 0.6rem 0.75rem;
+      border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-family: var(--font-sans); font-size: 0.95rem;
+    }
+    textarea.mono, input.mono { font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.45; }
+    textarea { min-height: 160px; resize: vertical; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.75rem 0; }
+    button {
+      min-height: 44px; padding: 0.55rem 0.95rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      font-weight: 600; font-size: 0.92rem; cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] button.primary { color: #062022; }
+    button.primary:hover { background: var(--accent-hover); }
+    button.danger { border-color: var(--fail); color: var(--fail); background: transparent; }
+    button.small { min-height: 36px; padding: 0.35rem 0.65rem; font-size: 0.84rem; }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin: 0.6rem 0; }
+    .cat-card { border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem; background: var(--surface-alt); }
+    .cat-card h4 { margin: 0 0 0.45rem; font-size: 0.92rem; color: var(--blue-teal); }
+    .topic-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.28rem 0; font-size: 0.9rem; cursor: pointer; }
+    .topic-item input { width: 20px; height: 20px; min-height: 20px; margin: 0; accent-color: var(--accent); }
+
+    .radio-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.35rem 0; }
+    .radio-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px;
+      padding: 0.35rem 0.75rem; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface-alt); cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    }
+    .radio-pill input { width: 18px; height: 18px; min-height: 18px; accent-color: var(--accent); }
+
+    .check-table-wrap { overflow-x: auto; margin-top: 0.6rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 700; }
+
+    .svg-wrap {
+      border: 1px solid var(--border); border-radius: 8px; background: var(--surface-alt);
+      padding: 0.5rem; overflow-x: auto; margin-top: 0.6rem;
+    }
+    .card-list { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.6rem; }
+    .item-card {
+      border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem;
+      background: var(--surface-alt);
+    }
+    .item-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: center; }
+    .confirm-box {
+      margin-top: 0.5rem; padding: 0.6rem; border-radius: 8px;
+      border: 1px solid var(--fail); background: var(--fail-bg); display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+    }
+    .toast {
+      position: fixed; bottom: 1rem; right: 1rem; z-index: 50;
+      background: var(--surface); color: var(--text); border: 1px solid var(--accent);
+      border-radius: 8px; padding: 0.65rem 1rem; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      display: none; max-width: 90vw;
+    }
+    .toast.show { display: block; }
+    .safe-pre {
+      white-space: pre-wrap; word-break: break-word; font-family: var(--font-mono);
+      font-size: 0.84rem; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.7rem; margin: 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>ENARSI Lab Studio</h1>
+        <p>Offline prompt builder, deterministic JS checker &amp; review workflow — no AI calls, no server</p>
+      </div>
+      <div class="header-actions">
+        <span id="storageBadge" class="badge badge-nc">Checking storage...</span>
+        <button type="button" id="themeToggleBtn" class="small">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="globalErrorBox" class="notice notice-fail" style="display:none;"></div>
+    <div id="storageWarningBox" class="notice notice-warn" style="display:none;"></div>
+
+    <!-- 1. Environment profile -->
+    <details class="section" id="sec-env" open>
+      <summary>1. Environment Profile</summary>
+      <div class="section-body">
+        <div id="iolWarningBox" class="notice notice-warn" style="display:none;">
+          Image profile not set. The lab can be generated but must not be called deployment-ready.
+        </div>
+        <div id="c7200PatternNote" class="hint"></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="envIolImage">IOL Layer 3 image/template name</label>
+            <input type="text" id="envIolImage" placeholder="Optional" />
+            <span class="hint">Exactly as it appears in my EVE-NG.</span>
+          </div>
+          <div class="field">
+            <label for="envIolRelease">IOL IOS release (optional)</label>
+            <input type="text" id="envIolRelease" placeholder="Optional" />
+          </div>
+          <div class="field">
+            <label for="envC7200Image">c7200 image/template name (optional)</label>
+            <input type="text" id="envC7200Image" placeholder="Optional" />
+          </div>
+          <div class="field">
+            <label for="envC7200Release">c7200 IOS release (optional)</label>
+            <input type="text" id="envC7200Release" placeholder="Optional" />
+          </div>
+          <div class="field">
+            <label for="envIolPattern">Allowed IOL interface name pattern</label>
+            <input type="text" id="envIolPattern" class="mono" />
+          </div>
+          <div class="field">
+            <label for="envC7200Pattern">Allowed c7200 interface name pattern</label>
+            <input type="text" id="envC7200Pattern" class="mono" placeholder="Leave empty if unknown" />
+          </div>
+          <div class="field">
+            <label for="envLoopbackPattern">Allowed loopback interface pattern</label>
+            <input type="text" id="envLoopbackPattern" class="mono" />
+          </div>
+        </div>
+        <div id="envPatternError" class="notice notice-fail" style="display:none;"></div>
+      </div>
+    </details>
+
+    <!-- 2. Lab settings -->
+    <details class="section" id="sec-settings" open>
+      <summary>2. Lab Settings</summary>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="field">
+            <label>Mode</label>
+            <div class="radio-group">
+              <label class="radio-pill"><input type="radio" name="mode" value="Practice" checked /> Practice</label>
+              <label class="radio-pill"><input type="radio" name="mode" value="Troubleshooting" /> Troubleshooting</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Difficulty</label>
+            <div class="radio-group">
+              <label class="radio-pill"><input type="radio" name="difficulty" value="Easy" checked /> Easy</label>
+              <label class="radio-pill"><input type="radio" name="difficulty" value="Medium" /> Medium</label>
+              <label class="radio-pill"><input type="radio" name="difficulty" value="Hard" /> Hard</label>
+              <label class="radio-pill"><input type="radio" name="difficulty" value="Expert" /> Expert</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-card-head" style="margin-top:0.5rem;">
+          <strong id="topicCounter">0 of 1 topics selected.</strong>
+          <button type="button" id="clearTopicsBtn" class="small">Clear selection</button>
+        </div>
+        <div id="topicSelectionMessage" class="notice notice-warn" style="display:none;"></div>
+
+        <div id="topicCategories" class="cat-grid"></div>
+
+        <div class="field">
+          <label for="customTopicInput">Custom topic</label>
+          <input type="text" id="customTopicInput" placeholder="Enter a custom ENARSI topic..." />
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="buildPromptBtn" class="primary">Build lab prompt</button>
+        </div>
+        <div id="buildPromptError" class="notice notice-fail" style="display:none;"></div>
+      </div>
+    </details>
+
+    <!-- 3. Generated prompt -->
+    <details class="section" id="sec-prompt" open>
+      <summary>3. Generated Prompt</summary>
+      <div class="section-body">
+        <div class="notice">
+          Paste this into your Gemini Pro chat. Choose the Pro or Thinking model. Then paste Gemini’s lab into the box below, WITHOUT the answers.
+        </div>
+        <div class="hint" id="seedDisplay">Seed: none yet</div>
+        <div class="field">
+          <label for="generatedPromptBox">Generated prompt (read-only)</label>
+          <textarea id="generatedPromptBox" class="mono" readonly rows="12"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="copyPromptBtn" class="primary">Copy prompt</button>
+          <button type="button" id="buildDifferentLabBtn">Build a different lab with the same settings</button>
+        </div>
+        <div id="copyPromptStatus" class="hint"></div>
+      </div>
+    </details>
+
+    <!-- 4. Paste the lab and check it -->
+    <details class="section" id="sec-paste" open>
+      <summary>4. Paste the Lab and Check It</summary>
+      <div class="section-body">
+        <div id="leakageWarningBox" class="notice notice-warn" style="display:none;">
+          This looks like it includes answers. Remove them before saving or sharing.
+        </div>
+        <div class="field">
+          <label for="pastedLabBox">Paste Gemini’s lab here (do not include the answers).</label>
+          <textarea id="pastedLabBox" class="mono" rows="14" placeholder="Paste Gemini's lab output here..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="checkLabBtn" class="primary">Check lab</button>
+          <button type="button" id="clearLabBtn">Clear</button>
+          <button type="button" id="copyLabBtn">Copy lab text</button>
+          <button type="button" id="downloadLabBtn">Download lab as .txt</button>
+          <button type="button" id="drawTopologyBtn">Draw topology</button>
+        </div>
+        <div id="pasteStatusMsg" class="hint"></div>
+
+        <div id="topologyPanel" style="display:none; margin-top:0.85rem;">
+          <h3>Topology Diagram (from parsed LINKS)</h3>
+          <div class="hint">The diagram is a visual representation of parsed machine-readable data. It does not prove that the topology works.</div>
+          <div id="topologyError" class="notice notice-warn" style="display:none;"></div>
+          <div class="svg-wrap" id="topologySvgWrap"></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 5. Validation results -->
+    <details class="section" id="sec-validation" open>
+      <summary>5. Validation Results</summary>
+      <div class="section-body">
+        <div class="item-card-head">
+          <div>
+            <strong>Overall mechanical status:</strong>
+            <span id="overallMechBadge" class="badge badge-nc">Not checked</span>
+          </div>
+          <div class="hint">Mechanical checks only. Boot the lab in EVE-NG to confirm.</div>
+        </div>
+        <div id="mechNotesArea"></div>
+
+        <div id="fixPromptPanel" style="display:none; margin-top:0.85rem;">
+          <button type="button" id="buildFixPromptBtn" class="danger">Build fix prompt</button>
+          <div id="fixPromptBoxWrap" style="display:none; margin-top:0.5rem;">
+            <textarea id="fixPromptBox" class="mono" readonly rows="10"></textarea>
+            <div class="btn-row">
+              <button type="button" id="copyFixPromptBtn" class="primary">Copy fix prompt</button>
+            </div>
+            <div id="copyFixStatus" class="hint"></div>
+          </div>
+        </div>
+
+        <div class="check-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Check</th>
+                <th>Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="mechResultsBody">
+              <tr><td colspan="3" class="hint">No mechanical check run yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:0.85rem;">
+          <div class="item-card">
+            <strong>AI review</strong>
+            <p class="hint">Technical reasoning performed separately by Gemini (IOS command validity, platform compatibility, fault symptoms, solvability, independence).</p>
+          </div>
+          <div class="item-card">
+            <strong>EVE-NG testing</strong>
+            <p class="hint">Actual deployment and operational testing performed manually by you.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 6. Independent cross-check -->
+    <details class="section" id="sec-crosscheck">
+      <summary>6. Independent Cross-Check</summary>
+      <div class="section-body">
+        <div class="notice">
+          Open a NEW Gemini chat (not the one that designed this lab), choose Pro or Thinking, and paste this. A new chat has not seen the answer key, so it tests whether the lab can really be solved from what I was given.
+        </div>
+        <div class="notice notice-warn">
+          A second chat is still the same underlying model, so it reduces errors but cannot guarantee the lab is right. Boot it in EVE-NG to be certain.
+        </div>
+        <div class="btn-row">
+          <button type="button" id="buildCrossCheckBtn" class="primary">Build cross-check prompt</button>
+        </div>
+        <div class="field">
+          <label for="crossCheckPromptBox">Cross-check prompt</label>
+          <textarea id="crossCheckPromptBox" class="mono" readonly rows="10"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="copyCrossCheckBtn">Copy cross-check prompt</button>
+        </div>
+        <div id="copyCrossCheckStatus" class="hint"></div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;" />
+
+        <div class="field">
+          <label for="reviewerReplyBox">Paste the reviewer’s reply here.</label>
+          <textarea id="reviewerReplyBox" class="mono" rows="8"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="buildComparisonBtn" class="primary">Build comparison prompt for my original chat</button>
+        </div>
+        <div class="field">
+          <label for="comparisonPromptBox">Comparison prompt</label>
+          <textarea id="comparisonPromptBox" class="mono" readonly rows="9"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="copyComparisonBtn">Copy comparison prompt</button>
+        </div>
+        <div id="copyComparisonStatus" class="hint"></div>
+      </div>
+    </details>
+
+    <!-- 7. Progress and history -->
+    <details class="section" id="sec-history">
+      <summary>7. Progress and History</summary>
+      <div class="section-body">
+        <div class="hint">Checked labs stored in memory and browser storage when available. Deployment flags only update when you manually mark them.</div>
+        <div id="historyList" class="card-list"></div>
+      </div>
+    </details>
+
+    <!-- 8. Lab attempts and notes -->
+    <details class="section" id="sec-attempts">
+      <summary>8. Lab Attempts and Notes</summary>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="field">
+            <label for="attName">Lab name</label>
+            <input type="text" id="attName" placeholder="e.g. OSPF-BGP Redistribution ROUTING4821" />
+          </div>
+          <div class="field">
+            <label for="attDate">Date attempted</label>
+            <input type="date" id="attDate" />
+          </div>
+          <div class="field">
+            <label for="attTime">Time spent</label>
+            <input type="text" id="attTime" placeholder="e.g. 45 mins" />
+          </div>
+          <div class="field">
+            <label for="attCompleted">Completed lab?</label>
+            <select id="attCompleted">
+              <option value="No">No</option>
+              <option value="Partially">Partially</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="attTasksDone">Tasks completed</label>
+            <input type="text" id="attTasksDone" placeholder="e.g. 4/5" />
+          </div>
+          <div class="field">
+            <label for="attFaultsFound">Faults identified</label>
+            <input type="text" id="attFaultsFound" placeholder="e.g. 2" />
+          </div>
+          <div class="field">
+            <label for="attFaultsMissed">Faults missed</label>
+            <input type="text" id="attFaultsMissed" placeholder="e.g. 1" />
+          </div>
+          <div class="field">
+            <label for="attDifficulty">Difficulty experienced</label>
+            <select id="attDifficulty">
+              <option value="">Not rated</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+              <option value="Expert">Expert</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="attAssessment">Self-assessment (optional)</label>
+            <select id="attAssessment">
+              <option value="Not attempted">Not attempted</option>
+              <option value="Attempted but incomplete">Attempted but incomplete</option>
+              <option value="Completed with help">Completed with help</option>
+              <option value="Completed independently">Completed independently</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="attNotes">Personal notes (lessons learned, commands to remember)</label>
+          <textarea id="attNotes" rows="4"></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="saveAttemptBtn" class="primary">Save attempt</button>
+          <button type="button" id="cancelEditAttemptBtn" style="display:none;">Cancel edit</button>
+        </div>
+
+        <div id="attemptsList" class="card-list"></div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;" />
+
+        <h3>Export &amp; Import (JSON)</h3>
+        <div class="btn-row">
+          <button type="button" id="exportDataBtn">Export data</button>
+          <button type="button" id="copyJsonBtn">Copy JSON</button>
+          <button type="button" id="downloadJsonBtn">Download JSON</button>
+        </div>
+        <div class="field">
+          <label for="jsonIoBox">Exported / Import JSON</label>
+          <textarea id="jsonIoBox" class="mono" rows="8" placeholder="Click Export data or paste a JSON backup here to import..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="importMergeBtn">Import (Merge)</button>
+          <button type="button" id="importReplaceBtn" class="danger">Import (Replace)</button>
+        </div>
+        <div id="replaceConfirmBox" class="confirm-box" style="display:none;">
+          <span>Replace will overwrite existing saved data in memory and storage. Continue?</span>
+          <button type="button" id="confirmReplaceBtn" class="danger small">Confirm Replace</button>
+          <button type="button" id="cancelReplaceBtn" class="small">Cancel</button>
+        </div>
+        <div id="importStatusMsg" class="hint"></div>
+      </div>
+    </details>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "enarsi_lab_studio_v1";
+      const TOPIC_CATEGORIES = {
+        "Routing protocols": ["BGP", "OSPFv2", "OSPFv3", "EIGRP Classic", "EIGRP Named Mode"],
+        "Layer 3 features": [
+          "Administrative Distance", "Route Maps", "Redistribution", "Loop Prevention",
+          "Route Summarization", "Policy-Based Routing", "VRF-Lite", "BFD"
+        ],
+        "VPN": ["MPLS and LDP", "MPLS L3VPN", "DMVPN (Single Hub)"],
+        "Security": ["AAA", "ACLs and uRPF", "Control Plane Policing", "IPv6 First-Hop Security"],
+        "Services": ["SNMP", "Syslog and Debugging", "DHCPv4 and DHCPv6", "IP SLA", "NetFlow"]
+      };
+      const SEED_WORDS = [
+        "ROUTING", "OSPF", "BGP", "EIGRP", "MPLS", "VRF", "DMVPN", "FABRIC",
+        "TRANSIT", "EDGE", "CORE", "METRIC", "POLICY", "PREFIX", "PEERING"
+      ];
+
+      const defaultState = () => ({
+        theme: "light",
+        env: {
+          iolImage: "",
+          iolRelease: "",
+          c7200Image: "",
+          c7200Release: "",
+          iolPattern: "^Ethernet[0-9]+/[0-9]+$",
+          c7200Pattern: "",
+          loopbackPattern: "^Loopback[0-9]+$"
+        },
+        settings: {
+          mode: "Practice",
+          difficulty: "Easy",
+          selectedTopics: [],
+          customTopic: ""
+        },
+        lastSeed: "",
+        lastGeneratedPrompt: "",
+        lastPastedLab: "",
+        mechanicalResults: null,
+        crossCheck: {
+          prompt: "",
+          reviewerReply: "",
+          comparisonPrompt: "",
+          performed: false,
+          reportedProblems: null
+        },
+        history: [],
+        attempts: [],
+        personalNotes: "",
+        editingAttemptId: null,
+        activeHistoryId: null
+      });
+
+      let state = defaultState();
+      let storageAvailable = false;
+      let lastParsedLab = null;
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function showGlobalError(msg) {
+        const box = document.getElementById("globalErrorBox");
+        box.textContent = msg;
+        box.style.display = "block";
+      }
+
+      function loadStorage() {
+        const badge = document.getElementById("storageBadge");
+        const warn = document.getElementById("storageWarningBox");
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          storageAvailable = true;
+          badge.textContent = "Saved on this device";
+          badge.className = "badge badge-pass";
+          warn.style.display = "none";
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              mergeStateFromObject(parsed, true);
+            }
+          }
+        } catch (err) {
+          storageAvailable = false;
+          badge.textContent = "Storage blocked: export your data regularly.";
+          badge.className = "badge badge-warn";
+          warn.textContent = "Browser storage is blocked or unavailable. Data will remain in memory and will be lost when the page closes. Export JSON regularly.";
+          warn.style.display = "block";
+        }
+      }
+
+      function saveStorage() {
+        const badge = document.getElementById("storageBadge");
+        const warn = document.getElementById("storageWarningBox");
+        try {
+          const payload = buildExportObject();
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          storageAvailable = true;
+          badge.textContent = "Saved on this device";
+          badge.className = "badge badge-pass";
+          warn.style.display = "none";
+          return true;
+        } catch (err) {
+          storageAvailable = false;
+          badge.textContent = "Storage blocked: export your data regularly.";
+          badge.className = "badge badge-warn";
+          warn.textContent = "Browser storage write failed. Data remains in memory only and may be lost on close. Export JSON regularly.";
+          warn.style.display = "block";
+          return false;
+        }
+      }
+
+      function buildExportObject() {
+        return {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          theme: state.theme,
+          environmentProfile: { ...state.env },
+          labSettings: {
+            mode: state.settings.mode,
+            difficulty: state.settings.difficulty,
+            selectedTopics: [...state.settings.selectedTopics],
+            customTopic: state.settings.customTopic
+          },
+          lastSeed: state.lastSeed,
+          lastGeneratedPrompt: state.lastGeneratedPrompt,
+          lastPastedLab: state.lastPastedLab,
+          mechanicalValidationResults: state.mechanicalResults,
+          crossCheckStatus: { ...state.crossCheck },
+          activeHistoryId: state.activeHistoryId,
+          labHistory: state.history.map((h) => ({ ...h })),
+          labAttempts: state.attempts.map((a) => ({ ...a })),
+          personalNotes: state.personalNotes
+        };
+      }
+
+      function validateImportData(obj) {
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+          return "Invalid JSON root: expected an object.";
+        }
+        if (obj.labHistory !== undefined && !Array.isArray(obj.labHistory)) {
+          return "Invalid labHistory: expected an array.";
+        }
+        if (obj.labAttempts !== undefined && !Array.isArray(obj.labAttempts)) {
+          return "Invalid labAttempts: expected an array.";
+        }
+        if (obj.environmentProfile !== undefined && (typeof obj.environmentProfile !== "object" || Array.isArray(obj.environmentProfile))) {
+          return "Invalid environmentProfile: expected an object.";
+        }
+        if (obj.labSettings !== undefined && (typeof obj.labSettings !== "object" || Array.isArray(obj.labSettings))) {
+          return "Invalid labSettings: expected an object.";
+        }
+        return null;
+      }
+
+      function mergeStateFromObject(obj, replace) {
+        if (replace) {
+          state = defaultState();
+        }
+        if (obj.theme === "dark" || obj.theme === "light") state.theme = obj.theme;
+        if (obj.environmentProfile) {
+          const ep = obj.environmentProfile;
+          state.env.iolImage = typeof ep.iolImage === "string" ? ep.iolImage : state.env.iolImage;
+          state.env.iolRelease = typeof ep.iolRelease === "string" ? ep.iolRelease : state.env.iolRelease;
+          state.env.c7200Image = typeof ep.c7200Image === "string" ? ep.c7200Image : state.env.c7200Image;
+          state.env.c7200Release = typeof ep.c7200Release === "string" ? ep.c7200Release : state.env.c7200Release;
+          state.env.iolPattern = typeof ep.iolPattern === "string" ? ep.iolPattern : state.env.iolPattern;
+          state.env.c7200Pattern = typeof ep.c7200Pattern === "string" ? ep.c7200Pattern : state.env.c7200Pattern;
+          state.env.loopbackPattern = typeof ep.loopbackPattern === "string" ? ep.loopbackPattern : state.env.loopbackPattern;
+        }
+        if (obj.labSettings) {
+          const ls = obj.labSettings;
+          if (ls.mode === "Practice" || ls.mode === "Troubleshooting") state.settings.mode = ls.mode;
+          if (["Easy", "Medium", "Hard", "Expert"].includes(ls.difficulty)) state.settings.difficulty = ls.difficulty;
+          if (Array.isArray(ls.selectedTopics)) state.settings.selectedTopics = ls.selectedTopics.filter((t) => typeof t === "string");
+          if (typeof ls.customTopic === "string") state.settings.customTopic = ls.customTopic;
+        }
+        if (typeof obj.lastSeed === "string") state.lastSeed = obj.lastSeed;
+        if (typeof obj.lastGeneratedPrompt === "string") state.lastGeneratedPrompt = obj.lastGeneratedPrompt;
+        if (typeof obj.lastPastedLab === "string") state.lastPastedLab = obj.lastPastedLab;
+        if (obj.mechanicalValidationResults !== undefined) state.mechanicalResults = obj.mechanicalValidationResults;
+        if (obj.crossCheckStatus && typeof obj.crossCheckStatus === "object") {
+          state.crossCheck = { ...state.crossCheck, ...obj.crossCheckStatus };
+        }
+        if (typeof obj.activeHistoryId === "string" || obj.activeHistoryId === null) {
+          state.activeHistoryId = obj.activeHistoryId;
+        }
+        if (typeof obj.personalNotes === "string") state.personalNotes = obj.personalNotes;
+
+        if (Array.isArray(obj.labHistory)) {
+          if (replace) {
+            state.history = obj.labHistory;
+          } else {
+            const seen = new Set(state.history.map((x) => x.id));
+            obj.labHistory.forEach((item) => {
+              if (item && typeof item === "object") {
+                const id = item.id || ("hist_" + Math.random().toString(36).slice(2, 9));
+                if (!seen.has(id)) {
+                  state.history.push({ ...item, id });
+                  seen.add(id);
+                }
+              }
+            });
+          }
+        }
+
+        if (Array.isArray(obj.labAttempts)) {
+          if (replace) {
+            state.attempts = obj.labAttempts;
+          } else {
+            const seen = new Set(state.attempts.map((x) => x.id));
+            obj.labAttempts.forEach((item) => {
+              if (item && typeof item === "object") {
+                const id = item.id || ("att_" + Math.random().toString(36).slice(2, 9));
+                if (!seen.has(id)) {
+                  state.attempts.push({ ...item, id });
+                  seen.add(id);
+                }
+              }
+            });
+          }
+        }
+      }
+
+      function generateSeed() {
+        const word = SEED_WORDS[Math.floor(Math.random() * SEED_WORDS.length)];
+        const num = String(Math.floor(1000 + Math.random() * 9000));
+        return word + num;
+      }
+
+      function effectiveTopics() {
+        const list = [...state.settings.selectedTopics];
+        const custom = state.settings.customTopic.trim();
+        if (custom) list.push(custom);
+        return list;
+      }
+
+      function requiredFaultCount() {
+        if (state.settings.mode === "Practice") return 0;
+        const base = { Easy: 2, Medium: 3, Hard: 4, Expert: 5 }[state.settings.difficulty] || 2;
+        const topicCount = effectiveTopics().length;
+        return Math.max(base, topicCount);
+      }
+
+      function nodeRangeForDifficulty(diff) {
+        return {
+          Easy: [3, 4],
+          Medium: [4, 5],
+          Hard: [6, 7],
+          Expert: [7, 8]
+        }[diff] || [3, 4];
+      }
+
+      function buildMainPrompt(seed, excludePreviousLab) {
+        const iolImg = state.env.iolImage.trim() || "IMAGE NOT CONFIGURED";
+        const iolRel = state.env.iolRelease.trim() || "not provided";
+        const cImg = state.env.c7200Image.trim() || "NOT CONFIGURED";
+        const cRel = state.env.c7200Release.trim() || "not provided";
+        const topics = effectiveTopics().join(", ");
+
+        let prompt = [
+          "You are a senior Cisco CCNP ENARSI (300-410) instructor and lab designer.",
+          "Create a practical lab for EVE-NG Community Edition.",
+          `Seed: ${seed}`,
+          `Topics: ${topics}`,
+          `Difficulty: ${state.settings.difficulty}`,
+          `Mode: ${state.settings.mode}`,
+          "Platform:",
+          "Use Cisco IOL Layer 3 nodes wherever possible.",
+          `IOL image/template: '${iolImg}'`,
+          `IOL IOS release: '${iolRel}'`,
+          "Use c7200 only if a selected technology genuinely requires it and the configured image supports it.",
+          `c7200 image/template: '${cImg}'`,
+          `c7200 IOS release: '${cRel}'`,
+          "Use exactly the stated image names.",
+          "Never invent image names, template names or software versions.",
+          "If an image name is NOT CONFIGURED:",
+          "* Write IMAGE NOT CONFIGURED in the node list.",
+          "* State the assumptions made.",
+          "* Do not call the lab deployment-ready.",
+          "If a requested topic combination cannot reasonably run on the configured platform, say so clearly instead of fabricating support.",
+          "Do not assume that all IOS or IOL images support the same technologies.",
+          "Before designing the lab, assess the platform compatibility of every selected technology.",
+          "For each technology, classify compatibility as: Confirmed, Likely but unconfirmed, Uncertain, Unsupported.",
+          "Do not claim confirmed compatibility without reliable evidence.",
+          "If a feature depends on an unknown image release, explicitly state the limitation and avoid presenting the lab as deployment-ready.",
+          "Node count: Easy 3-4, Medium 4-5, Hard 6-7, Expert 7-8. Maximum 8 nodes.",
+          "Difficulty must reflect node count, number of technologies, configuration dependencies, routing policy complexity, troubleshooting steps, command-output interpretation, fault isolation difficulty, and reasoning required.",
+          "Use interface names valid for the stated image. For IOL, examples may include Ethernet0/0 and Ethernet0/1, but do not assume those names are supported by every image. Do not assume IOL interface names apply to c7200.",
+          "Addressing: realistic private IPv4 addressing, IPv6 where needed, consistent masks/prefixes, no duplicate addresses, no overlapping subnets, matching link subnets, no network/broadcast addresses on normal interfaces where applicable, unique loopbacks, consistent across topology, link table, and configs.",
+          "Configurations: every device must receive a complete, paste-ready Cisco IOS configuration starting with enable and configure terminal. Include hostname, interface names, descriptions, addressing, baseline config, dependencies, and selected technology config. Use IOS syntax only. Do not invent exact command output or claim execution/testing."
+        ].join("\n");
+
+        if (state.settings.mode === "Practice") {
+          prompt += "\n\nPRACTICE MODE.\nGive me: topology, link table, EVE-NG node list, BASIC starting configurations (hostname, interface IPs, descriptions, no shutdown, loopbacks only; NO routing/feature config or answers), and numbered learning tasks.";
+        } else {
+          prompt += `\n\nTROUBLESHOOTING MODE.\nCreate a complete WORKING topology first and then inject faults. Give me: topology, link table, EVE-NG node list, COMPLETE paste-ready configurations containing injected faults, and exam-style trouble tickets. Fault count: ${requiredFaultCount()} (Easy 2, Medium 3, Hard 4, Expert 5, or selected topic count if larger). Every selected topic must have at least one fault. For Hard/Expert include at least one cross-protocol symptom. Tickets state ONLY observable symptom, affected devices, and realistic exam info—NO topic, protocol, cause, or hints. Every fault must be independent and non-masking. Maintain an internal fault record but do NOT expose it until SHOW ANSWERS.`;
+        }
+
+        if (effectiveTopics().length > 1) {
+          prompt += "\n\nMULTIPLE TOPICS.\nBuild ONE integrated, connected topology within 8 nodes covering every selected topic coherently without sacrificing fault independence.";
+        }
+
+        prompt += `\n\nPresent the lab in this order:
+1. TOPOLOGY (text diagram, link table: Device | Interface | IP address | Subnet mask | Connected device/interface, EVE-NG node list: Node name, Exact image/template, Interfaces used)
+2. CONFIGS (one separate code block per device labeled with hostname, starting with enable and configure terminal)
+3. TASKS OR TICKETS (no answers)
+4. MACHINE-READABLE BLOCK at the end:
+NODES
+<hostname>,<image>
+LINKS
+<dev>,<iface>,<peer>,<peer_iface>,<ip>/<prefix>
+LOOPBACKS
+<dev>,<loopback>,<ip>/<prefix>
+FAULTS: <count or 0>
+END
+Do not mention fault causes or explanations inside the machine-readable block.
+
+DO NOT show any answers, solutions, root causes or corrected lines now. After the lab, stop. When I type SHOW ANSWERS, provide the answer key.
+
+VERIFY BEFORE YOU ANSWER. Privately run Designer, Network Auditor, Solver, Saboteur (Troubleshooting), and Release Auditor checks. After the lab, show Verification notes with Important changes made, Remaining concerns, Unsupported or uncertain platform behaviour, and exactly one status: 'Verified with limitations' or 'Verification incomplete'. Never write 'Fully verified' or claim EVE-NG testing.`;
+
+        if (excludePreviousLab) {
+          const prevParsed = lastParsedLab || (state.lastPastedLab ? parseMachineBlock(state.lastPastedLab) : null);
+          if (prevParsed && prevParsed.rawBlockSummary) {
+            prompt += `\n\nThe new lab must use a different topology, different device names, different subnets and a different fault combination from this previous lab:\n${prevParsed.rawBlockSummary}`;
+          }
+        }
+        return prompt;
+      }
+
+      // --- Deterministic Machine-Readable Block Parser ---
+      function parseMachineBlock(text) {
+        const norm = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        const lines = norm.split("\n");
+        let mode = null;
+        let foundNodesHeader = false;
+        let foundLinksHeader = false;
+        let foundLoopbacksHeader = false;
+        let foundFaultsLine = false;
+        let foundEnd = false;
+        let faultsValue = null;
+        const parseErrors = [];
+
+        const nodes = [];
+        const links = [];
+        const loopbacks = [];
+        const blockLinesSummary = [];
+
+        for (let i = 0; i < lines.length; i++) {
+          const raw = lines[i];
+          const trimmed = raw.trim();
+          if (!trimmed || /^```/.test(trimmed)) continue;
+
+          const upper = trimmed.toUpperCase();
+          if (upper === "NODES") { mode = "NODES"; foundNodesHeader = true; blockLinesSummary.push("NODES"); continue; }
+          if (upper === "LINKS") { mode = "LINKS"; foundLinksHeader = true; blockLinesSummary.push("LINKS"); continue; }
+          if (upper === "LOOPBACKS") { mode = "LOOPBACKS"; foundLoopbacksHeader = true; blockLinesSummary.push("LOOPBACKS"); continue; }
+          if (/^FAULTS\s*:/i.test(trimmed)) {
+            mode = null;
+            foundFaultsLine = true;
+            blockLinesSummary.push(trimmed);
+            const m = trimmed.match(/^FAULTS\s*:\s*(-?\d+)\s*$/i);
+            if (!m) {
+              parseErrors.push({ line: i + 1, text: trimmed, reason: "Malformed FAULTS line." });
+            } else {
+              faultsValue = Number(m[1]);
+            }
+            continue;
+          }
+          if (upper === "END") {
+            if (foundNodesHeader || foundLinksHeader || foundLoopbacksHeader || foundFaultsLine) {
+              foundEnd = true;
+              mode = null;
+              blockLinesSummary.push("END");
+              break;
+            }
+          }
+
+          if (mode === "NODES") {
+            const parts = trimmed.split(",").map((s) => s.trim());
+            if (parts.length < 2 || !parts[0]) {
+              parseErrors.push({ line: i + 1, text: trimmed, reason: "Expected <device>,<image>." });
+            } else {
+              nodes.push({ device: parts[0], image: parts.slice(1).join(",").trim(), line: i + 1, raw: trimmed });
+              blockLinesSummary.push(trimmed);
+            }
+          } else if (mode === "LINKS") {
+            const parts = trimmed.split(",").map((s) => s.trim());
+            if (parts.length !== 5) {
+              parseErrors.push({ line: i + 1, text: trimmed, reason: "Expected 5 comma-separated fields in LINKS." });
+            } else {
+              const [device, iface, peer, peerIface, cidr] = parts;
+              links.push({ device, iface, peer, peerIface, cidr, line: i + 1, raw: trimmed });
+              blockLinesSummary.push(trimmed);
+            }
+          } else if (mode === "LOOPBACKS") {
+            const parts = trimmed.split(",").map((s) => s.trim());
+            if (parts.length !== 3) {
+              parseErrors.push({ line: i + 1, text: trimmed, reason: "Expected 3 comma-separated fields in LOOPBACKS." });
+            } else {
+              const [device, iface, cidr] = parts;
+              loopbacks.push({ device, iface, cidr, line: i + 1, raw: trimmed });
+              blockLinesSummary.push(trimmed);
+            }
+          }
+        }
+
+        return {
+          foundNodesHeader,
+          foundLinksHeader,
+          foundLoopbacksHeader,
+          foundFaultsLine,
+          foundEnd,
+          faultsValue,
+          nodes,
+          links,
+          loopbacks,
+          parseErrors,
+          rawBlockSummary: blockLinesSummary.join("\n")
+        };
+      }
+
+      function looksLikeIPv6Cidr(cidr) {
+        return typeof cidr === "string" && cidr.includes(":");
+      }
+
+      function intToIpv4(num) {
+        return [(num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255].join(".");
+      }
+
+      function parseIPv4Cidr(cidr) {
+        const m = cidr.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+        if (!m) return null;
+        const octets = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+        const prefix = Number(m[5]);
+        if (octets.some((o) => o < 0 || o > 255) || prefix < 0 || prefix > 32) return null;
+        const ipInt = (((octets[0] << 24) >>> 0) + (octets[1] << 16) + (octets[2] << 8) + octets[3]) >>> 0;
+        const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+        const network = (ipInt & mask) >>> 0;
+        const broadcast = (network | (~mask >>> 0)) >>> 0;
+        return { ip: octets.join("."), prefix, ipInt, network, broadcast, mask, subnetStr: `${intToIpv4(network)}/${prefix}` };
+      }
+
+      function subnetsOverlap(a, b) {
+        const minPrefix = Math.min(a.prefix, b.prefix);
+        const mask = minPrefix === 0 ? 0 : (0xffffffff << (32 - minPrefix)) >>> 0;
+        return ((a.network & mask) >>> 0) === ((b.network & mask) >>> 0);
+      }
+
+      function extractConfigs(text) {
+        const norm = text.replace(/\r\n/g, "\n");
+        const sections = [];
+        const fenceRegex = /```([^\n]*)\n([\s\S]*?)```/g;
+        let match;
+        while ((match = fenceRegex.exec(norm)) !== null) {
+          const label = (match[1] || "").trim();
+          const body = match[2] || "";
+          const hostMatch = body.match(/^\s*hostname\s+(\S+)/mi);
+          const hostname = hostMatch ? hostMatch[1] : label;
+          const ifaces = new Set();
+          const ifaceMatches = body.matchAll(/^\s*interface\s+(\S+)/gim);
+          for (const im of ifaceMatches) ifaces.add(im[1]);
+          sections.push({
+            label,
+            hostname,
+            body,
+            hasConfigureTerminal: /configure\s+terminal/i.test(body),
+            interfaces: Array.from(ifaces)
+          });
+        }
+        return sections;
+      }
+
+      // --- Mechanical Checks 1..17 ---
+      function runMechanicalChecks(text) {
+        const parsed = parseMachineBlock(text);
+        lastParsedLab = parsed;
+        const results = [];
+        const add = (id, name, status, details) => results.push({ id, name, status, details });
+
+        // Check 1: Required blocks
+        const missing = [];
+        if (!parsed.foundNodesHeader) missing.push("NODES");
+        if (!parsed.foundLinksHeader) missing.push("LINKS");
+        if (!parsed.foundLoopbacksHeader) missing.push("LOOPBACKS");
+        if (!parsed.foundFaultsLine || parsed.faultsValue === null) missing.push("FAULTS");
+        if (!parsed.foundEnd) missing.push("END");
+        if (missing.length || parsed.parseErrors.length) {
+          const errText = parsed.parseErrors.map((e) => `Line ${e.line}: ${e.text} (${e.reason})`).join("; ");
+          add(1, "Required blocks", "FAIL", `${missing.length ? "Missing/unparseable: " + missing.join(", ") + ". " : ""}${errText}`.trim());
+        } else {
+          add(1, "Required blocks", "PASS", "NODES, LINKS, LOOPBACKS, FAULTS, and END parsed.");
+        }
+
+        // Parse IPs (distinguishing IPv6 entries so they don't trigger false IPv4 FAILs)
+        const parsedLinks = parsed.links.map((l) => ({
+          ...l,
+          isIPv6: looksLikeIPv6Cidr(l.cidr),
+          parsedIp: looksLikeIPv6Cidr(l.cidr) ? null : parseIPv4Cidr(l.cidr)
+        }));
+        const parsedLoops = parsed.loopbacks.map((l) => ({
+          ...l,
+          isIPv6: looksLikeIPv6Cidr(l.cidr),
+          parsedIp: looksLikeIPv6Cidr(l.cidr) ? null : parseIPv4Cidr(l.cidr)
+        }));
+
+        const ipv4Candidates = [...parsedLinks, ...parsedLoops].filter((e) => !e.isIPv6);
+        const ipv6Entries = [...parsedLinks, ...parsedLoops].filter((e) => e.isIPv6);
+
+        // Check 2: IPv4 syntax
+        const badSyntax = [];
+        ipv4Candidates.forEach((e) => {
+          if (!e.parsedIp) badSyntax.push(`${e.device} ${e.iface} (line ${e.line}): ${e.cidr}`);
+        });
+        if (!parsedLinks.length && !parsedLoops.length) {
+          add(2, "IPv4 syntax", "NOT CHECKED", "No IP entries found in LINKS or LOOPBACKS.");
+        } else if (!ipv4Candidates.length) {
+          add(2, "IPv4 syntax", "NOT CHECKED", "Only IPv6 entries found; IPv6 syntax is not mechanically checked.");
+        } else if (badSyntax.length) {
+          add(2, "IPv4 syntax", "FAIL", "Invalid IPv4/prefix: " + badSyntax.join("; "));
+        } else {
+          const v6Note = ipv6Entries.length ? ` (${ipv6Entries.length} IPv6 entry/entries skipped; see Check 16)` : "";
+          add(2, "IPv4 syntax", "PASS", `All parsed IPv4 addresses and prefix lengths are valid.${v6Note}`);
+        }
+
+        // Check 3: Network and broadcast addresses
+        const validIpv4Links = parsedLinks.filter((l) => l.parsedIp);
+        const netBcastFails = [];
+        validIpv4Links.forEach((l) => {
+          const p = l.parsedIp;
+          if (p.prefix < 31 && (p.ipInt === p.network || p.ipInt === p.broadcast)) {
+            netBcastFails.push(`${l.device} ${l.iface} (line ${l.line}): ${l.cidr}`);
+          }
+        });
+        if (!validIpv4Links.length) {
+          add(3, "Network and broadcast addresses", "NOT CHECKED", "No valid IPv4 physical link addresses to check.");
+        } else if (netBcastFails.length) {
+          add(3, "Network and broadcast addresses", "FAIL", "Network/broadcast on interface: " + netBcastFails.join("; "));
+        } else {
+          add(3, "Network and broadcast addresses", "PASS", "No invalid network/broadcast addresses on normal IPv4 interfaces (/31 allowed).");
+        }
+
+        // Check 4: Duplicate addresses
+        const ipMap = new Map();
+        const dupIps = [];
+        [...parsedLinks, ...parsedLoops].forEach((entry) => {
+          if (!entry.parsedIp) return;
+          const ip = entry.parsedIp.ip;
+          const loc = `${entry.device} ${entry.iface} (line ${entry.line}) ${entry.cidr}`;
+          if (ipMap.has(ip)) dupIps.push(`${ip}: ${ipMap.get(ip)} duplicates ${loc}`);
+          else ipMap.set(ip, loc);
+        });
+        if (!ipMap.size) {
+          add(4, "Duplicate addresses", "NOT CHECKED", "No valid IPv4 addresses parsed.");
+        } else if (dupIps.length) {
+          add(4, "Duplicate addresses", "FAIL", dupIps.join("; "));
+        } else {
+          add(4, "Duplicate addresses", "PASS", "No duplicate IPv4 addresses found.");
+        }
+
+        // Check 5: Overlapping subnets
+        const overlapIssues = [];
+        const uniqueLinkSubnets = [];
+        parsedLinks.forEach((l) => {
+          if (!l.parsedIp) return;
+          const existing = uniqueLinkSubnets.find((u) => u.subnet.network === l.parsedIp.network && u.subnet.prefix === l.parsedIp.prefix);
+          if (!existing) uniqueLinkSubnets.push({ subnet: l.parsedIp, owners: [l] });
+          else existing.owners.push(l);
+        });
+        for (let i = 0; i < uniqueLinkSubnets.length; i++) {
+          for (let j = i + 1; j < uniqueLinkSubnets.length; j++) {
+            if (subnetsOverlap(uniqueLinkSubnets[i].subnet, uniqueLinkSubnets[j].subnet)) {
+              overlapIssues.push(`Overlapping link subnets: ${uniqueLinkSubnets[i].subnet.subnetStr} and ${uniqueLinkSubnets[j].subnet.subnetStr}`);
+            }
+          }
+        }
+        parsedLoops.forEach((lp) => {
+          if (!lp.parsedIp) return;
+          uniqueLinkSubnets.forEach((u) => {
+            if (subnetsOverlap(lp.parsedIp, u.subnet)) {
+              overlapIssues.push(`Loopback ${lp.device} ${lp.iface} (line ${lp.line}) ${lp.cidr} sits inside link subnet ${u.subnet.subnetStr}`);
+            }
+          });
+        });
+        if (!uniqueLinkSubnets.length && !parsedLoops.some((lp) => lp.parsedIp)) {
+          add(5, "Overlapping subnets", "NOT CHECKED", "No IPv4 subnets available to compare.");
+        } else if (overlapIssues.length) {
+          add(5, "Overlapping subnets", "FAIL", overlapIssues.join("; "));
+        } else {
+          add(5, "Overlapping subnets", "PASS", "No overlapping IPv4 link subnets or loopbacks inside link subnets.");
+        }
+
+        // Check 6: Link consistency
+        const linkErrors = [];
+        const linkIndex = new Map();
+        parsedLinks.forEach((l) => linkIndex.set(`${l.device}|${l.iface}`, l));
+        parsedLinks.forEach((l) => {
+          const rev = linkIndex.get(`${l.peer}|${l.peerIface}`);
+          if (!rev) {
+            linkErrors.push(`${l.device} ${l.iface} (line ${l.line}): missing reverse link from ${l.peer} ${l.peerIface}`);
+            return;
+          }
+          if (rev.peer !== l.device || rev.peerIface !== l.iface) {
+            linkErrors.push(`${l.device} ${l.iface} (line ${l.line}): reverse link peer mismatch`);
+          }
+          if (l.parsedIp && rev.parsedIp) {
+            if (l.parsedIp.prefix !== rev.parsedIp.prefix || l.parsedIp.network !== rev.parsedIp.network) {
+              linkErrors.push(`${l.device} ${l.iface} (line ${l.line}) vs ${rev.device} ${rev.iface} (line ${rev.line}): subnet/prefix mismatch`);
+            }
+          }
+        });
+        if (!parsedLinks.length) {
+          add(6, "Link consistency", "NOT CHECKED", "No LINKS entries parsed.");
+        } else if (linkErrors.length) {
+          add(6, "Link consistency", "FAIL", linkErrors.join("; "));
+        } else {
+          add(6, "Link consistency", "PASS", "All links have matching reverse entries and subnets.");
+        }
+
+        // Check 7: Device references
+        const nodeSet = new Set(parsed.nodes.map((n) => n.device));
+        const badRefs = [];
+        parsedLinks.forEach((l) => {
+          if (!nodeSet.has(l.device)) badRefs.push(`LINKS line ${l.line}: unknown device ${l.device}`);
+          if (!nodeSet.has(l.peer)) badRefs.push(`LINKS line ${l.line}: unknown peer ${l.peer}`);
+        });
+        parsedLoops.forEach((l) => {
+          if (!nodeSet.has(l.device)) badRefs.push(`LOOPBACKS line ${l.line}: unknown device ${l.device}`);
+        });
+        if (!parsed.nodes.length) {
+          add(7, "Device references", "NOT CHECKED", "No NODES entries parsed.");
+        } else if (badRefs.length) {
+          add(7, "Device references", "FAIL", badRefs.join("; "));
+        } else {
+          add(7, "Device references", "PASS", "All LINKS and LOOPBACKS reference declared NODES.");
+        }
+
+        // Check 8: Interface uniqueness
+        const ifaceUsage = new Map();
+        const ifaceDups = [];
+        const loopAsLink = [];
+        parsedLinks.forEach((l) => {
+          if (/^loopback/i.test(l.iface)) {
+            loopAsLink.push(`${l.device} ${l.iface} (line ${l.line}) used as physical link`);
+          }
+          const key = `${l.device}|${l.iface.toLowerCase()}`;
+          if (ifaceUsage.has(key)) ifaceDups.push(`${l.device} ${l.iface} used on multiple links (lines ${ifaceUsage.get(key)} and ${l.line})`);
+          else ifaceUsage.set(key, l.line);
+        });
+        if (!parsedLinks.length) {
+          add(8, "Interface uniqueness", "NOT CHECKED", "No links parsed.");
+        } else if (ifaceDups.length || loopAsLink.length) {
+          add(8, "Interface uniqueness", "FAIL", [...ifaceDups, ...loopAsLink].join("; "));
+        } else {
+          add(8, "Interface uniqueness", "PASS", "Physical interfaces are unique and loopbacks are separate.");
+        }
+
+        // Check 9: Interface pattern
+        let iolRegex = null, c7200Regex = null, loopRegex = null;
+        const regexErrs = [];
+        try { if (state.env.iolPattern.trim()) iolRegex = new RegExp(state.env.iolPattern.trim()); }
+        catch (e) { regexErrs.push("Invalid IOL regex: " + e.message); }
+        try { if (state.env.c7200Pattern.trim()) c7200Regex = new RegExp(state.env.c7200Pattern.trim()); }
+        catch (e) { regexErrs.push("Invalid c7200 regex: " + e.message); }
+        try { if (state.env.loopbackPattern.trim()) loopRegex = new RegExp(state.env.loopbackPattern.trim()); }
+        catch (e) { regexErrs.push("Invalid loopback regex: " + e.message); }
+
+        const nodeImageMap = new Map(parsed.nodes.map((n) => [n.device, n.image]));
+        const patternFails = [];
+        let patternNotChecked = false;
+
+        if (regexErrs.length) {
+          add(9, "Interface pattern", "FAIL", regexErrs.join("; "));
+        } else {
+          parsedLinks.forEach((l) => {
+            const img = (nodeImageMap.get(l.device) || "").toLowerCase();
+            if (img.includes("7200")) {
+              if (!c7200Regex) patternNotChecked = true;
+              else if (!c7200Regex.test(l.iface)) patternFails.push(`${l.device} ${l.iface} (line ${l.line}) fails c7200 pattern`);
+            } else {
+              if (!iolRegex) patternNotChecked = true;
+              else if (!iolRegex.test(l.iface)) patternFails.push(`${l.device} ${l.iface} (line ${l.line}) fails IOL pattern`);
+            }
+          });
+          parsedLoops.forEach((l) => {
+            if (!loopRegex) patternNotChecked = true;
+            else if (!loopRegex.test(l.iface)) patternFails.push(`${l.device} ${l.iface} (line ${l.line}) fails loopback pattern`);
+          });
+          if (patternFails.length) {
+            add(9, "Interface pattern", "FAIL", patternFails.join("; "));
+          } else if (patternNotChecked) {
+            add(9, "Interface pattern", "NOT CHECKED", "Required interface regex pattern is empty; cannot confirm.");
+          } else {
+            add(9, "Interface pattern", "PASS", "Interface names match configured patterns.");
+          }
+        }
+
+        // Check 10: Node count
+        const [minN, maxN] = nodeRangeForDifficulty(state.settings.difficulty);
+        const countN = parsed.nodes.length;
+        if (!countN) {
+          add(10, "Node count", "FAIL", "No nodes parsed.");
+        } else if (countN > 8 || countN < minN || countN > maxN) {
+          add(10, "Node count", "FAIL", `Found ${countN} nodes; ${state.settings.difficulty} expects ${minN}-${maxN} (max 8).`);
+        } else {
+          add(10, "Node count", "PASS", `${countN} nodes within ${state.settings.difficulty} range (${minN}-${maxN}).`);
+        }
+
+        // Check 11: Network connectivity (BFS)
+        if (!parsed.nodes.length) {
+          add(11, "Network connectivity", "NOT CHECKED", "No nodes to check connectivity.");
+        } else {
+          const adj = new Map();
+          parsed.nodes.forEach((n) => adj.set(n.device, new Set()));
+          parsedLinks.forEach((l) => {
+            if (adj.has(l.device) && adj.has(l.peer)) {
+              adj.get(l.device).add(l.peer);
+              adj.get(l.peer).add(l.device);
+            }
+          });
+          const visited = new Set();
+          const components = [];
+          for (const n of parsed.nodes) {
+            if (visited.has(n.device)) continue;
+            const comp = [];
+            const q = [n.device];
+            visited.add(n.device);
+            while (q.length) {
+              const cur = q.shift();
+              comp.push(cur);
+              for (const nxt of adj.get(cur) || []) {
+                if (!visited.has(nxt)) { visited.add(nxt); q.push(nxt); }
+              }
+            }
+            components.push(comp);
+          }
+          if (components.length <= 1) {
+            add(11, "Network connectivity", "PASS", `All ${parsed.nodes.length} nodes form one connected network.`);
+          } else {
+            const isolated = components.filter((c) => c.length === 1).flat();
+            add(11, "Network connectivity", "FAIL", `Disconnected groups: ${components.map((c) => "[" + c.join(", ") + "]").join("; ")}${isolated.length ? " (isolated: " + isolated.join(", ") + ")" : ""}`);
+          }
+        }
+
+        // Check 12: Fault count
+        const reqFaults = requiredFaultCount();
+        if (parsed.faultsValue === null) {
+          add(12, "Fault count", "FAIL", "FAULTS line missing or invalid.");
+        } else if (parsed.faultsValue !== reqFaults) {
+          add(12, "Fault count", "FAIL", `FAULTS is ${parsed.faultsValue}; expected ${reqFaults} for ${state.settings.mode} (${state.settings.difficulty}).`);
+        } else {
+          add(12, "Fault count", "PASS", `FAULTS is ${parsed.faultsValue} as expected.`);
+        }
+
+        // Check 13: Image profile consistency
+        const warnings = [];
+        const imgMismatches = [];
+        if (!state.env.iolImage.trim()) {
+          warnings.push("IOL image profile is not set; image compatibility cannot be mechanically established.");
+        }
+        parsed.nodes.forEach((n) => {
+          const isC7200 = n.image.toLowerCase().includes("7200");
+          if (isC7200) {
+            if (state.env.c7200Image.trim() && n.image !== state.env.c7200Image.trim()) {
+              imgMismatches.push(`${n.device} uses '${n.image}', expected '${state.env.c7200Image.trim()}'`);
+            }
+          } else if (state.env.iolImage.trim() && n.image !== state.env.iolImage.trim()) {
+            imgMismatches.push(`${n.device} uses '${n.image}', expected '${state.env.iolImage.trim()}'`);
+          }
+        });
+        if (imgMismatches.length) {
+          add(13, "Image profile consistency", "FAIL", imgMismatches.join("; "));
+        } else if (warnings.length) {
+          add(13, "Image profile consistency", "NOT CHECKED", warnings.join(" "));
+        } else {
+          add(13, "Image profile consistency", "PASS", "Node images match configured profile.");
+        }
+
+        // Check 14: Configuration presence
+        const configs = extractConfigs(text);
+        if (!parsed.nodes.length) {
+          add(14, "Configuration presence", "NOT CHECKED", "No nodes parsed.");
+        } else if (!configs.length) {
+          add(14, "Configuration presence", "FAIL", "No fenced device configuration sections found.");
+        } else {
+          const cfgIssues = [];
+          parsed.nodes.forEach((n) => {
+            const sec = configs.find((c) => c.hostname.toLowerCase() === n.device.toLowerCase() || c.label.toLowerCase() === n.device.toLowerCase());
+            if (!sec) cfgIssues.push(`${n.device}: missing configuration block`);
+            else {
+              if (!sec.body.trim()) cfgIssues.push(`${n.device}: empty configuration`);
+              if (!sec.hasConfigureTerminal) cfgIssues.push(`${n.device}: missing 'configure terminal'`);
+            }
+          });
+          if (cfgIssues.length) add(14, "Configuration presence", "FAIL", cfgIssues.join("; "));
+          else add(14, "Configuration presence", "PASS", `All ${parsed.nodes.length} nodes have non-empty config sections with 'configure terminal'.`);
+        }
+
+        // Check 15: Interface references (case-insensitive)
+        if (!configs.length || !parsed.nodes.length) {
+          add(15, "Interface references", "NOT CHECKED", "Insufficient configuration sections to compare interface references.");
+        } else {
+          const refIssues = [];
+          parsed.nodes.forEach((n) => {
+            const sec = configs.find((c) => c.hostname.toLowerCase() === n.device.toLowerCase() || c.label.toLowerCase() === n.device.toLowerCase());
+            if (!sec || !sec.interfaces.length) return;
+            const cfgIfacesLower = new Set(sec.interfaces.map((i) => i.trim().toLowerCase()));
+            const expectedIfaces = new Set([
+              ...parsedLinks.filter((l) => l.device === n.device).map((l) => l.iface),
+              ...parsedLoops.filter((l) => l.device === n.device).map((l) => l.iface)
+            ]);
+            expectedIfaces.forEach((iface) => {
+              if (!cfgIfacesLower.has(iface.trim().toLowerCase())) {
+                refIssues.push(`${n.device}: interface ${iface} in NODES/LINKS/LOOPBACKS not found in config`);
+              }
+            });
+          });
+          if (refIssues.length) add(15, "Interface references", "FAIL", refIssues.join("; "));
+          else add(15, "Interface references", "PASS", "Referenced physical/loopback interfaces align with parsed configuration blocks.");
+        }
+
+        // Check 16: IPv6
+        const hasIpv6 = ipv6Entries.length > 0 || /\b(?:[0-9a-f]{1,4}:){2,}[0-9a-f]{0,4}\b/i.test(text) || /ipv6\s+(?:address|unicast-routing|router)/i.test(text);
+        if (hasIpv6) {
+          add(16, "IPv6", "NOT CHECKED", "IPv6 detected; IPv6 addressing/subnets are not mechanically checked.");
+        } else {
+          add(16, "IPv6", "NOT CHECKED", "No IPv6 text detected; IPv6 not mechanically checked.");
+        }
+
+        // Check 17: Suspicious addressing (warning only, not automatic failure)
+        const suspWarnings = [];
+        parsedLinks.forEach((l) => {
+          if (l.parsedIp && l.parsedIp.prefix < 30) {
+            suspWarnings.push(`Large point-to-point subnet ${l.cidr} on ${l.device} ${l.iface} (line ${l.line}).`);
+          }
+        });
+        parsedLoops.forEach((l) => {
+          if (l.parsedIp && l.parsedIp.prefix !== 32) {
+            suspWarnings.push(`Unusual loopback prefix ${l.cidr} on ${l.device} ${l.iface} (line ${l.line}).`);
+          }
+        });
+        if (suspWarnings.length) {
+          add(17, "Suspicious addressing", "NOT CHECKED", "Warning (not a failure): " + suspWarnings.join(" "));
+        } else {
+          add(17, "Suspicious addressing", "PASS", "No unusual addressing warnings.");
+        }
+
+        const failCount = results.filter((r) => r.status === "FAIL").length;
+        const overallStatus = failCount === 0 ? "Mechanically validated" : `FAILED: ${failCount} problems`;
+
+        return {
+          checkedAt: new Date().toISOString(),
+          overallStatus,
+          failCount,
+          warnings: suspWarnings,
+          results
+        };
+      }
+
+      // --- SVG Topology Renderer (offline, deduplicated bidirectional links) ---
+      function drawTopologySvg() {
+        const panel = document.getElementById("topologyPanel");
+        const errBox = document.getElementById("topologyError");
+        const wrap = document.getElementById("topologySvgWrap");
+        panel.style.display = "block";
+        wrap.innerHTML = "";
+
+        const raw = document.getElementById("pastedLabBox").value;
+        const parsed = parseMachineBlock(raw);
+        if (!parsed.nodes.length) {
+          errBox.textContent = "Cannot draw topology: no valid NODES entries found in the pasted machine-readable block.";
+          errBox.style.display = "block";
+          return;
+        }
+        errBox.style.display = "none";
+
+        const width = 760;
+        const height = 440;
+        const cx = width / 2;
+        const cy = height / 2;
+        const rx = parsed.nodes.length === 1 ? 0 : 255;
+        const ry = parsed.nodes.length <= 2 ? 0 : 148;
+
+        const pos = new Map();
+        parsed.nodes.forEach((n, idx) => {
+          const angle = (2 * Math.PI * idx) / parsed.nodes.length - Math.PI / 2;
+          pos.set(n.device, {
+            x: cx + rx * Math.cos(angle),
+            y: cy + ry * Math.sin(angle)
+          });
+        });
+
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.setAttribute("width", "100%");
+        svg.style.minWidth = "520px";
+        svg.style.display = "block";
+
+        // Deduplicate bidirectional link entries into unique physical edges
+        const edgeMap = new Map();
+        parsed.links.forEach((l) => {
+          const ep1 = `${l.device}|${l.iface}`;
+          const ep2 = `${l.peer}|${l.peerIface}`;
+          const edgeKey = [ep1, ep2].sort().join("<->");
+          const parsedIp = looksLikeIPv6Cidr(l.cidr) ? null : parseIPv4Cidr(l.cidr);
+          const subnetLabel = parsedIp ? parsedIp.subnetStr : l.cidr;
+
+          if (!edgeMap.has(edgeKey)) {
+            edgeMap.set(edgeKey, {
+              a: l.device,
+              aIface: l.iface,
+              b: l.peer,
+              bIface: l.peerIface,
+              subnetLabel
+            });
+          } else {
+            const existing = edgeMap.get(edgeKey);
+            if (!existing.subnetLabel && subnetLabel) existing.subnetLabel = subnetLabel;
+          }
+        });
+
+        // Group unique physical edges by unordered device pair for parallel link spacing
+        const pairGroups = new Map();
+        edgeMap.forEach((edge) => {
+          const pairKey = [edge.a, edge.b].sort().join("::");
+          if (!pairGroups.has(pairKey)) pairGroups.set(pairKey, []);
+          pairGroups.get(pairKey).push(edge);
+        });
+
+        pairGroups.forEach((edges) => {
+          edges.forEach((edge, idx) => {
+            const pa = pos.get(edge.a);
+            const pb = pos.get(edge.b);
+            if (!pa || !pb) return;
+
+            const offset = (idx - (edges.length - 1) / 2) * 44;
+            const dx = pb.x - pa.x;
+            const dy = pb.y - pa.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const nx = -dy / len;
+            const ny = dx / len;
+
+            const ctrlX = (pa.x + pb.x) / 2 + nx * offset;
+            const ctrlY = (pa.y + pb.y) / 2 + ny * offset;
+
+            const path = document.createElementNS(ns, "path");
+            path.setAttribute("d", `M ${pa.x} ${pa.y} Q ${ctrlX} ${ctrlY} ${pb.x} ${pb.y}`);
+            path.setAttribute("fill", "none");
+            path.setAttribute("stroke", "currentColor");
+            path.setAttribute("stroke-opacity", "0.55");
+            path.setAttribute("stroke-width", "2");
+            svg.appendChild(path);
+
+            // Quadratic Bezier point helper
+            const qPoint = (t) => {
+              const mt = 1 - t;
+              return {
+                x: mt * mt * pa.x + 2 * mt * t * ctrlX + t * t * pb.x,
+                y: mt * mt * pa.y + 2 * mt * t * ctrlY + t * t * pb.y
+              };
+            };
+
+            const pA = qPoint(0.24);
+            const tA = document.createElementNS(ns, "text");
+            tA.setAttribute("x", pA.x);
+            tA.setAttribute("y", pA.y - 5);
+            tA.setAttribute("font-size", "11");
+            tA.setAttribute("text-anchor", "middle");
+            tA.setAttribute("fill", "currentColor");
+            tA.textContent = edge.aIface;
+            svg.appendChild(tA);
+
+            const pB = qPoint(0.76);
+            const tB = document.createElementNS(ns, "text");
+            tB.setAttribute("x", pB.x);
+            tB.setAttribute("y", pB.y - 5);
+            tB.setAttribute("font-size", "11");
+            tB.setAttribute("text-anchor", "middle");
+            tB.setAttribute("fill", "currentColor");
+            tB.textContent = edge.bIface;
+            svg.appendChild(tB);
+
+            const pMid = qPoint(0.5);
+            const subTxt = document.createElementNS(ns, "text");
+            subTxt.setAttribute("x", pMid.x);
+            subTxt.setAttribute("y", pMid.y + 12);
+            subTxt.setAttribute("font-size", "10.5");
+            subTxt.setAttribute("font-weight", "600");
+            subTxt.setAttribute("text-anchor", "middle");
+            subTxt.setAttribute("fill", "var(--blue-teal)");
+            subTxt.textContent = edge.subnetLabel;
+            svg.appendChild(subTxt);
+          });
+        });
+
+        parsed.nodes.forEach((n) => {
+          const p = pos.get(n.device);
+          const g = document.createElementNS(ns, "g");
+          const rect = document.createElementNS(ns, "rect");
+          rect.setAttribute("x", p.x - 48);
+          rect.setAttribute("y", p.y - 20);
+          rect.setAttribute("width", "96");
+          rect.setAttribute("height", "40");
+          rect.setAttribute("rx", "8");
+          rect.setAttribute("fill", "#0f766e");
+          g.appendChild(rect);
+
+          const t = document.createElementNS(ns, "text");
+          t.setAttribute("x", p.x);
+          t.setAttribute("y", p.y + 5);
+          t.setAttribute("text-anchor", "middle");
+          t.setAttribute("fill", "#ffffff");
+          t.setAttribute("font-size", "13");
+          t.setAttribute("font-weight", "700");
+          t.textContent = n.device;
+          g.appendChild(t);
+          svg.appendChild(g);
+        });
+
+        wrap.appendChild(svg);
+      }
+
+      // --- Clipboard Helper ---
+      async function copyWithFallback(text, textareaEl, statusEl) {
+        if (!text) {
+          statusEl.textContent = "Nothing to copy.";
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          statusEl.textContent = "Copied";
+          showToast("Copied");
+        } catch (err) {
+          if (textareaEl) {
+            textareaEl.focus();
+            textareaEl.select();
+            try { textareaEl.setSelectionRange(0, textareaEl.value.length); } catch (_) {}
+          }
+          statusEl.textContent = "Press and hold to copy.";
+          showToast("Press and hold to copy.");
+        }
+      }
+
+      function syncCrossCheckToActiveHistory() {
+        if (!state.activeHistoryId) return;
+        const entry = state.history.find((h) => h.id === state.activeHistoryId);
+        if (!entry) return;
+        entry.crossCheckPerformed = state.crossCheck.performed;
+        entry.crossCheckProblems = state.crossCheck.reportedProblems;
+        renderHistory();
+      }
+
+      // --- Rendering ---
+      function renderTopics() {
+        const container = document.getElementById("topicCategories");
+        container.innerHTML = "";
+        const isPractice = state.settings.mode === "Practice";
+        const limit = isPractice ? 1 : 4;
+        const count = effectiveTopics().length;
+        document.getElementById("topicCounter").textContent = `${count} of ${limit} topics selected.`;
+
+        Object.entries(TOPIC_CATEGORIES).forEach(([cat, topics]) => {
+          const card = document.createElement("div");
+          card.className = "cat-card";
+          const h4 = document.createElement("h4");
+          h4.textContent = cat;
+          card.appendChild(h4);
+
+          topics.forEach((topic) => {
+            const lbl = document.createElement("label");
+            lbl.className = "topic-item";
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = state.settings.selectedTopics.includes(topic);
+            cb.addEventListener("change", () => {
+              const msg = document.getElementById("topicSelectionMessage");
+              msg.style.display = "none";
+              if (state.settings.mode === "Practice") {
+                state.settings.customTopic = "";
+                document.getElementById("customTopicInput").value = "";
+                state.settings.selectedTopics = cb.checked ? [topic] : [];
+              } else {
+                if (cb.checked) {
+                  const currentEffective = effectiveTopics().length;
+                  if (currentEffective >= 4) {
+                    cb.checked = false;
+                    msg.textContent = "Maximum 4 topics per lab.";
+                    msg.style.display = "block";
+                    return;
+                  }
+                  if (!state.settings.selectedTopics.includes(topic)) {
+                    state.settings.selectedTopics.push(topic);
+                  }
+                } else {
+                  state.settings.selectedTopics = state.settings.selectedTopics.filter((t) => t !== topic);
+                }
+              }
+              saveStorage();
+              renderTopics();
+            });
+            const span = document.createElement("span");
+            span.textContent = topic;
+            lbl.appendChild(cb);
+            lbl.appendChild(span);
+            card.appendChild(lbl);
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderValidation() {
+        const badge = document.getElementById("overallMechBadge");
+        const tbody = document.getElementById("mechResultsBody");
+        const fixPanel = document.getElementById("fixPromptPanel");
+        const notesArea = document.getElementById("mechNotesArea");
+        notesArea.innerHTML = "";
+
+        if (!state.mechanicalResults) {
+          badge.textContent = "Not checked";
+          badge.className = "badge badge-nc";
+          fixPanel.style.display = "none";
+          return;
+        }
+
+        const mr = state.mechanicalResults;
+        badge.textContent = mr.overallStatus;
+        badge.className = mr.failCount === 0 ? "badge badge-pass" : "badge badge-fail";
+        fixPanel.style.display = mr.failCount > 0 ? "block" : "none";
+
+        if (mr.warnings && mr.warnings.length) {
+          const w = document.createElement("div");
+          w.className = "notice notice-warn";
+          w.textContent = "Addressing warnings: " + mr.warnings.join(" ");
+          notesArea.appendChild(w);
+        }
+
+        tbody.innerHTML = "";
+        mr.results.forEach((r) => {
+          const tr = document.createElement("tr");
+          const td1 = document.createElement("td");
+          td1.textContent = `${r.id}. ${r.name}`;
+          const td2 = document.createElement("td");
+          const sp = document.createElement("span");
+          sp.textContent = r.status;
+          sp.className = "badge " + (r.status === "PASS" ? "badge-pass" : r.status === "FAIL" ? "badge-fail" : "badge-nc");
+          td2.appendChild(sp);
+          const td3 = document.createElement("td");
+          td3.textContent = r.details;
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tr.appendChild(td3);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderHistory() {
+        const wrap = document.getElementById("historyList");
+        wrap.innerHTML = "";
+        if (!state.history.length) {
+          const p = document.createElement("p");
+          p.className = "hint";
+          p.textContent = "No checked labs in history yet.";
+          wrap.appendChild(p);
+          return;
+        }
+
+        state.history.forEach((entry) => {
+          const card = document.createElement("div");
+          card.className = "item-card";
+
+          const head = document.createElement("div");
+          head.className = "item-card-head";
+          const title = document.createElement("strong");
+          title.textContent = `${entry.seed || "NO-SEED"} — ${entry.mode} (${entry.difficulty})`;
+          const status = document.createElement("span");
+          status.className = "badge " + (entry.mechanicalFailures === 0 ? "badge-pass" : "badge-fail");
+          status.textContent = entry.mechanicalStatus || "Unchecked";
+          head.appendChild(title);
+          head.appendChild(status);
+          card.appendChild(head);
+
+          const meta = document.createElement("div");
+          meta.className = "hint";
+          meta.textContent = `Topics: ${(entry.topics || []).join(", ") || "None"} | Checked: ${entry.dateChecked} | Cross-check: ${entry.crossCheckPerformed ? (entry.crossCheckProblems === null ? "Done" : (entry.crossCheckProblems ? "Problems found" : "No problems")) : "No"} | Deployed in EVE-NG: ${entry.deployedInEveNg ? "Yes (manual)" : "No"}`;
+          card.appendChild(meta);
+
+          const row = document.createElement("div");
+          row.className = "btn-row";
+
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "small";
+          openBtn.textContent = "Open";
+          openBtn.addEventListener("click", () => {
+            state.activeHistoryId = entry.id;
+            state.lastSeed = entry.seed || "";
+            state.lastPastedLab = entry.labText || "";
+            state.mechanicalResults = entry.mechanicalResults || null;
+            lastParsedLab = state.lastPastedLab ? parseMachineBlock(state.lastPastedLab) : null;
+            document.getElementById("pastedLabBox").value = state.lastPastedLab;
+            document.getElementById("seedDisplay").textContent = "Seed: " + (state.lastSeed || "none yet");
+            checkLeakageWarning();
+            renderValidation();
+            saveStorage();
+            showToast("Loaded lab from history");
+          });
+
+          const deployBtn = document.createElement("button");
+          deployBtn.type = "button";
+          deployBtn.className = "small";
+          deployBtn.textContent = entry.deployedInEveNg ? "Unmark EVE-NG deployed" : "Mark as deployed in EVE-NG";
+          deployBtn.addEventListener("click", () => {
+            entry.deployedInEveNg = !entry.deployedInEveNg;
+            saveStorage();
+            renderHistory();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "small danger";
+          delBtn.textContent = "Delete";
+
+          const confirmBox = document.createElement("div");
+          confirmBox.className = "confirm-box";
+          confirmBox.style.display = "none";
+          const cText = document.createElement("span");
+          cText.textContent = "Delete this history entry?";
+          const cYes = document.createElement("button");
+          cYes.type = "button";
+          cYes.className = "small danger";
+          cYes.textContent = "Confirm delete";
+          const cNo = document.createElement("button");
+          cNo.type = "button";
+          cNo.className = "small";
+          cNo.textContent = "Cancel";
+          cYes.addEventListener("click", () => {
+            if (state.activeHistoryId === entry.id) state.activeHistoryId = null;
+            state.history = state.history.filter((h) => h.id !== entry.id);
+            saveStorage();
+            renderHistory();
+          });
+          cNo.addEventListener("click", () => { confirmBox.style.display = "none"; });
+          confirmBox.append(cText, cYes, cNo);
+
+          delBtn.addEventListener("click", () => { confirmBox.style.display = "flex"; });
+
+          row.append(openBtn, deployBtn, delBtn);
+          card.appendChild(row);
+          card.appendChild(confirmBox);
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderAttempts() {
+        const wrap = document.getElementById("attemptsList");
+        wrap.innerHTML = "";
+        if (!state.attempts.length) {
+          const p = document.createElement("p");
+          p.className = "hint";
+          p.textContent = "No lab attempts recorded yet.";
+          wrap.appendChild(p);
+          return;
+        }
+        state.attempts.forEach((att) => {
+          const card = document.createElement("div");
+          card.className = "item-card";
+          const head = document.createElement("div");
+          head.className = "item-card-head";
+          const t = document.createElement("strong");
+          t.textContent = `${att.name || "Untitled Lab"} (${att.date || "No date"})`;
+          const badge = document.createElement("span");
+          badge.className = "badge badge-nc";
+          badge.textContent = att.assessment || att.completed || "Recorded";
+          head.append(t, badge);
+          card.appendChild(head);
+
+          const meta = document.createElement("div");
+          meta.className = "hint";
+          meta.textContent = `Time: ${att.timeSpent || "-"} | Completed: ${att.completed || "-"} | Tasks: ${att.tasksCompleted || "-"} | Faults found/missed: ${att.faultsFound || "0"}/${att.faultsMissed || "0"} | Experienced: ${att.difficultyExperienced || "-"}`;
+          card.appendChild(meta);
+
+          if (att.notes) {
+            const notes = document.createElement("div");
+            notes.className = "safe-pre";
+            notes.textContent = att.notes;
+            card.appendChild(notes);
+          }
+
+          const row = document.createElement("div");
+          row.className = "btn-row";
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "small";
+          editBtn.textContent = "Edit";
+          editBtn.addEventListener("click", () => {
+            state.editingAttemptId = att.id;
+            document.getElementById("attName").value = att.name || "";
+            document.getElementById("attDate").value = att.date || "";
+            document.getElementById("attTime").value = att.timeSpent || "";
+            document.getElementById("attCompleted").value = att.completed || "No";
+            document.getElementById("attTasksDone").value = att.tasksCompleted || "";
+            document.getElementById("attFaultsFound").value = att.faultsFound || "";
+            document.getElementById("attFaultsMissed").value = att.faultsMissed || "";
+            document.getElementById("attDifficulty").value = att.difficultyExperienced || "";
+            document.getElementById("attAssessment").value = att.assessment || "Not attempted";
+            document.getElementById("attNotes").value = att.notes || "";
+            document.getElementById("cancelEditAttemptBtn").style.display = "inline-block";
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "small danger";
+          delBtn.textContent = "Delete";
+
+          const confirmBox = document.createElement("div");
+          confirmBox.className = "confirm-box";
+          confirmBox.style.display = "none";
+          const cText = document.createElement("span");
+          cText.textContent = "Delete this attempt?";
+          const cYes = document.createElement("button");
+          cYes.type = "button";
+          cYes.className = "small danger";
+          cYes.textContent = "Confirm delete";
+          const cNo = document.createElement("button");
+          cNo.type = "button";
+          cNo.className = "small";
+          cNo.textContent = "Cancel";
+          cYes.addEventListener("click", () => {
+            state.attempts = state.attempts.filter((x) => x.id !== att.id);
+            saveStorage();
+            renderAttempts();
+          });
+          cNo.addEventListener("click", () => { confirmBox.style.display = "none"; });
+          confirmBox.append(cText, cYes, cNo);
+          delBtn.addEventListener("click", () => { confirmBox.style.display = "flex"; });
+
+          row.append(editBtn, delBtn);
+          card.appendChild(row);
+          card.appendChild(confirmBox);
+          wrap.appendChild(card);
+        });
+      }
+
+      function syncEnvWarnings() {
+        const iolEmpty = !state.env.iolImage.trim();
+        document.getElementById("iolWarningBox").style.display = iolEmpty ? "block" : "none";
+        const c7200Empty = !state.env.c7200Pattern.trim();
+        document.getElementById("c7200PatternNote").textContent = c7200Empty
+          ? "Note: c7200 interface pattern is empty; interface compatibility cannot be mechanically confirmed."
+          : "";
+
+        const errBox = document.getElementById("envPatternError");
+        const errs = [];
+        [
+          ["IOL", state.env.iolPattern],
+          ["c7200", state.env.c7200Pattern],
+          ["Loopback", state.env.loopbackPattern]
+        ].forEach(([label, pat]) => {
+          if (pat.trim()) {
+            try { new RegExp(pat.trim()); } catch (e) { errs.push(`${label} pattern invalid: ${e.message}`); }
+          }
+        });
+        if (errs.length) {
+          errBox.textContent = errs.join(" ");
+          errBox.style.display = "block";
+        } else {
+          errBox.style.display = "none";
+        }
+      }
+
+      function syncInputsFromState() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.getElementById("themeToggleBtn").textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
+
+        document.getElementById("envIolImage").value = state.env.iolImage;
+        document.getElementById("envIolRelease").value = state.env.iolRelease;
+        document.getElementById("envC7200Image").value = state.env.c7200Image;
+        document.getElementById("envC7200Release").value = state.env.c7200Release;
+        document.getElementById("envIolPattern").value = state.env.iolPattern;
+        document.getElementById("envC7200Pattern").value = state.env.c7200Pattern;
+        document.getElementById("envLoopbackPattern").value = state.env.loopbackPattern;
+
+        document.querySelectorAll('input[name="mode"]').forEach((r) => { r.checked = r.value === state.settings.mode; });
+        document.querySelectorAll('input[name="difficulty"]').forEach((r) => { r.checked = r.value === state.settings.difficulty; });
+        document.getElementById("customTopicInput").value = state.settings.customTopic;
+
+        document.getElementById("seedDisplay").textContent = "Seed: " + (state.lastSeed || "none yet");
+        document.getElementById("generatedPromptBox").value = state.lastGeneratedPrompt;
+        document.getElementById("pastedLabBox").value = state.lastPastedLab;
+        document.getElementById("crossCheckPromptBox").value = state.crossCheck.prompt || "";
+        document.getElementById("reviewerReplyBox").value = state.crossCheck.reviewerReply || "";
+        document.getElementById("comparisonPromptBox").value = state.crossCheck.comparisonPrompt || "";
+
+        syncEnvWarnings();
+        renderTopics();
+        renderValidation();
+        renderHistory();
+        renderAttempts();
+        checkLeakageWarning();
+      }
+
+      function checkLeakageWarning() {
+        const txt = document.getElementById("pastedLabBox").value;
+        const hasLeak = /\b(?:ROOT CAUSE|SOLUTION)\b/i.test(txt);
+        document.getElementById("leakageWarningBox").style.display = hasLeak ? "block" : "none";
+      }
+
+      function bindEvents() {
+        document.getElementById("themeToggleBtn").addEventListener("click", () => {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", state.theme);
+          document.getElementById("themeToggleBtn").textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
+          saveStorage();
+        });
+
+        const envBindings = [
+          ["envIolImage", "iolImage"],
+          ["envIolRelease", "iolRelease"],
+          ["envC7200Image", "c7200Image"],
+          ["envC7200Release", "c7200Release"],
+          ["envIolPattern", "iolPattern"],
+          ["envC7200Pattern", "c7200Pattern"],
+          ["envLoopbackPattern", "loopbackPattern"]
+        ];
+        envBindings.forEach(([id, key]) => {
+          document.getElementById(id).addEventListener("input", (e) => {
+            state.env[key] = e.target.value;
+            syncEnvWarnings();
+            saveStorage();
+          });
+        });
+
+        document.querySelectorAll('input[name="mode"]').forEach((r) => {
+          r.addEventListener("change", () => {
+            state.settings.mode = r.value;
+            if (state.settings.mode === "Practice" && effectiveTopics().length > 1) {
+              state.settings.selectedTopics = state.settings.selectedTopics.slice(0, 1);
+              if (state.settings.selectedTopics.length) state.settings.customTopic = "";
+              document.getElementById("customTopicInput").value = state.settings.customTopic;
+            }
+            saveStorage();
+            renderTopics();
+          });
+        });
+
+        document.querySelectorAll('input[name="difficulty"]').forEach((r) => {
+          r.addEventListener("change", () => {
+            state.settings.difficulty = r.value;
+            saveStorage();
+          });
+        });
+
+        document.getElementById("customTopicInput").addEventListener("input", (e) => {
+          const val = e.target.value;
+          const msg = document.getElementById("topicSelectionMessage");
+          msg.style.display = "none";
+          if (state.settings.mode === "Practice") {
+            if (val.trim()) state.settings.selectedTopics = [];
+            state.settings.customTopic = val;
+          } else {
+            const hadCustom = Boolean(state.settings.customTopic.trim());
+            const willHaveCustom = Boolean(val.trim());
+            if (!hadCustom && willHaveCustom && state.settings.selectedTopics.length >= 4) {
+              e.target.value = state.settings.customTopic;
+              msg.textContent = "Maximum 4 topics per lab.";
+              msg.style.display = "block";
+              return;
+            }
+            state.settings.customTopic = val;
+          }
+          saveStorage();
+          renderTopics();
+        });
+
+        document.getElementById("clearTopicsBtn").addEventListener("click", () => {
+          state.settings.selectedTopics = [];
+          state.settings.customTopic = "";
+          document.getElementById("customTopicInput").value = "";
+          document.getElementById("topicSelectionMessage").style.display = "none";
+          saveStorage();
+          renderTopics();
+        });
+
+        function handleBuildPrompt(excludePrev) {
+          const err = document.getElementById("buildPromptError");
+          if (!effectiveTopics().length) {
+            err.textContent = "Choose a topic first.";
+            err.style.display = "block";
+            return;
+          }
+          err.style.display = "none";
+          const seed = generateSeed();
+          const prompt = buildMainPrompt(seed, excludePrev);
+          state.lastSeed = seed;
+          state.lastGeneratedPrompt = prompt;
+          state.activeHistoryId = null;
+          state.crossCheck = {
+            prompt: "",
+            reviewerReply: "",
+            comparisonPrompt: "",
+            performed: false,
+            reportedProblems: null
+          };
+          document.getElementById("seedDisplay").textContent = "Seed: " + seed;
+          document.getElementById("generatedPromptBox").value = prompt;
+          document.getElementById("crossCheckPromptBox").value = "";
+          document.getElementById("reviewerReplyBox").value = "";
+          document.getElementById("comparisonPromptBox").value = "";
+          document.getElementById("copyPromptStatus").textContent = "";
+          saveStorage();
+          showToast("Prompt generated (" + seed + ")");
+        }
+
+        document.getElementById("buildPromptBtn").addEventListener("click", () => handleBuildPrompt(false));
+        document.getElementById("buildDifferentLabBtn").addEventListener("click", () => handleBuildPrompt(true));
+
+        document.getElementById("copyPromptBtn").addEventListener("click", () => {
+          copyWithFallback(
+            document.getElementById("generatedPromptBox").value,
+            document.getElementById("generatedPromptBox"),
+            document.getElementById("copyPromptStatus")
+          );
+        });
+
+        document.getElementById("pastedLabBox").addEventListener("input", (e) => {
+          state.lastPastedLab = e.target.value;
+          checkLeakageWarning();
+          saveStorage();
+        });
+
+        document.getElementById("checkLabBtn").addEventListener("click", () => {
+          const text = document.getElementById("pastedLabBox").value;
+          state.lastPastedLab = text;
+          const res = runMechanicalChecks(text);
+          state.mechanicalResults = res;
+          renderValidation();
+
+          const histEntry = {
+            id: "hist_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            topics: effectiveTopics(),
+            difficulty: state.settings.difficulty,
+            mode: state.settings.mode,
+            envSnapshot: { ...state.env },
+            dateChecked: new Date().toLocaleString(),
+            seed: state.lastSeed,
+            mechanicalStatus: res.overallStatus,
+            mechanicalFailures: res.failCount,
+            mechanicalResults: res,
+            crossCheckPerformed: state.crossCheck.performed,
+            crossCheckProblems: state.crossCheck.reportedProblems,
+            deployedInEveNg: false,
+            labText: text
+          };
+          state.activeHistoryId = histEntry.id;
+          state.history.unshift(histEntry);
+          renderHistory();
+          saveStorage();
+          document.getElementById("sec-validation").open = true;
+          showToast(res.overallStatus);
+        });
+
+        document.getElementById("clearLabBtn").addEventListener("click", () => {
+          document.getElementById("pastedLabBox").value = "";
+          state.lastPastedLab = "";
+          lastParsedLab = null;
+          checkLeakageWarning();
+          saveStorage();
+        });
+
+        document.getElementById("copyLabBtn").addEventListener("click", () => {
+          copyWithFallback(
+            document.getElementById("pastedLabBox").value,
+            document.getElementById("pastedLabBox"),
+            document.getElementById("pasteStatusMsg")
+          );
+        });
+
+        document.getElementById("downloadLabBtn").addEventListener("click", () => {
+          const text = document.getElementById("pastedLabBox").value;
+          if (!text) {
+            document.getElementById("pasteStatusMsg").textContent = "Nothing to download.";
+            return;
+          }
+          try {
+            const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `enarsi-lab-${state.lastSeed || "draft"}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            document.getElementById("pasteStatusMsg").textContent = "Downloaded .txt file.";
+          } catch (err) {
+            document.getElementById("pasteStatusMsg").textContent = "Download blocked here. Use Copy lab text instead.";
+          }
+        });
+
+        document.getElementById("drawTopologyBtn").addEventListener("click", drawTopologySvg);
+
+        document.getElementById("buildFixPromptBtn").addEventListener("click", () => {
+          const mr = state.mechanicalResults;
+          if (!mr) return;
+          const fails = mr.results.filter((r) => r.status === "FAIL");
+          const lines = fails.map((f, i) => `${i + 1}. ${f.name}: ${f.details}`).join("\n");
+          const fixPrompt = [
+            "Your lab failed these mechanical checks:",
+            lines,
+            "",
+            "Fix exactly these problems and reissue the COMPLETE lab, including:",
+            "* All configurations.",
+            "* Topology.",
+            "* Link table.",
+            "* Tasks or tickets.",
+            "* Machine-readable block.",
+            "",
+            "Use the same format.",
+            "Do not change anything else unless a fix requires it.",
+            "Keep answers hidden until I type SHOW ANSWERS.",
+            "Re-run your verification roles, including the Release Auditor.",
+            "The machine-readable block must match the topology and configurations exactly.",
+            "Do not invent image names, software versions or unsupported platform capabilities."
+          ].join("\n");
+          document.getElementById("fixPromptBox").value = fixPrompt;
+          document.getElementById("fixPromptBoxWrap").style.display = "block";
+        });
+
+        document.getElementById("copyFixPromptBtn").addEventListener("click", () => {
+          copyWithFallback(
+            document.getElementById("fixPromptBox").value,
+            document.getElementById("fixPromptBox"),
+            document.getElementById("copyFixStatus")
+          );
+        });
+
+        document.getElementById("buildCrossCheckBtn").addEventListener("click", () => {
+          const labText = document.getElementById("pastedLabBox").value;
+          const modeBlock = state.settings.mode === "Practice"
+            ? "PRACTICE MODE\n1. Audit the topology, addressing and starting configurations (invalid/duplicate addresses, overlapping subnets, mismatched link subnets, wrong interface names, invalid IOS commands, unsupported platform commands).\n2. Write the configuration that completes every numbered task, for every device.\n3. Give verification commands.\n4. Report any task that is ambiguous, impossible, already completed, inconsistent with topology, or dependent on an unsupported/uncertain feature."
+            : "TROUBLESHOOTING MODE\n1. Audit the topology, addressing and configurations as above.\n2. For EACH ticket: find root cause, affected device, exact faulty line, exact corrected line, commands that demonstrate the problem.\n3. Report any ticket that cannot be diagnosed, reveals its cause, has >1 root cause, or has an unrealistic symptom.\n4. Check whether any fault hides/masks another fault.\n5. Check whether fixing one fault creates another problem.\n6. State total faults found and whether it matches FAULTS.";
+
+          const prompt = [
+            "You are an independent CCNP ENARSI lab reviewer and learner.",
+            "You did NOT design this lab and have not seen its answer key.",
+            "Do not assume anything in it is correct.",
+            "Work only from the lab text below.",
+            "Never claim you ran it or tested it.",
+            "You can reason from the text but cannot prove actual EVE-NG operation.",
+            "Use official Cisco documentation or reliable technical references where available. Cite a source only if you actually used it. Do not invent sources.",
+            "",
+            `Mode: ${state.settings.mode}`,
+            `Topics: ${effectiveTopics().join(", ") || "None"}`,
+            `Environment: IOL='${state.env.iolImage || "NOT CONFIGURED"}', c7200='${state.env.c7200Image || "NOT CONFIGURED"}'`,
+            "",
+            modeBlock,
+            "",
+            "FINAL VERDICT",
+            "Finish with:",
+            "Verdict: No problems found",
+            "or",
+            "Verdict: Problems found: <count>",
+            "Follow this with a numbered list of problems.",
+            "",
+            "LAB",
+            labText
+          ].join("\n");
+
+          state.crossCheck.prompt = prompt;
+          state.crossCheck.performed = true;
+          document.getElementById("crossCheckPromptBox").value = prompt;
+          syncCrossCheckToActiveHistory();
+          saveStorage();
+          showToast("Cross-check prompt built");
+        });
+
+        document.getElementById("copyCrossCheckBtn").addEventListener("click", () => {
+          copyWithFallback(
+            document.getElementById("crossCheckPromptBox").value,
+            document.getElementById("crossCheckPromptBox"),
+            document.getElementById("copyCrossCheckStatus")
+          );
+        });
+
+        document.getElementById("buildComparisonBtn").addEventListener("click", () => {
+          const reply = document.getElementById("reviewerReplyBox").value;
+          state.crossCheck.reviewerReply = reply;
+          const foundProblems = /Verdict:\s*Problems found/i.test(reply);
+          state.crossCheck.performed = true;
+          state.crossCheck.reportedProblems = foundProblems;
+          const prompt = [
+            "An independent reviewer worked on your lab without seeing your answer key and reported the following:",
+            reply,
+            "",
+            "Compare this with your answer key.",
+            "For every difference:",
+            "* Decide whether the lab or your answer key is wrong.",
+            "* If you find defects, fix them.",
+            "* Reissue the COMPLETE lab including all configurations, tasks or tickets and the machine-readable block.",
+            "* Change only what is wrong.",
+            "* Keep answers hidden until I type SHOW ANSWERS.",
+            "If the reviewer is wrong, explain briefly why.",
+            "Re-run your verification roles, including the Release Auditor.",
+            "Do not invent platform compatibility or claim EVE-NG testing."
+          ].join("\n");
+          state.crossCheck.comparisonPrompt = prompt;
+          document.getElementById("comparisonPromptBox").value = prompt;
+          syncCrossCheckToActiveHistory();
+          saveStorage();
+          showToast("Comparison prompt built");
+        });
+
+        document.getElementById("copyComparisonBtn").addEventListener("click", () => {
+          copyWithFallback(
+            document.getElementById("comparisonPromptBox").value,
+            document.getElementById("comparisonPromptBox"),
+            document.getElementById("copyComparisonStatus")
+          );
+        });
+
+        // Attempts
+        document.getElementById("saveAttemptBtn").addEventListener("click", () => {
+          const record = {
+            id: state.editingAttemptId || ("att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+            name: document.getElementById("attName").value.trim() || "Untitled Lab",
+            date: document.getElementById("attDate").value || new Date().toISOString().slice(0, 10),
+            timeSpent: document.getElementById("attTime").value.trim(),
+            completed: document.getElementById("attCompleted").value,
+            tasksCompleted: document.getElementById("attTasksDone").value.trim(),
+            faultsFound: document.getElementById("attFaultsFound").value.trim(),
+            faultsMissed: document.getElementById("attFaultsMissed").value.trim(),
+            difficultyExperienced: document.getElementById("attDifficulty").value,
+            assessment: document.getElementById("attAssessment").value,
+            notes: document.getElementById("attNotes").value
+          };
+          if (state.editingAttemptId) {
+            state.attempts = state.attempts.map((a) => (a.id === state.editingAttemptId ? record : a));
+            state.editingAttemptId = null;
+            document.getElementById("cancelEditAttemptBtn").style.display = "none";
+          } else {
+            state.attempts.unshift(record);
+          }
+          state.personalNotes = record.notes;
+          saveStorage();
+          renderAttempts();
+          showToast("Attempt saved");
+        });
+
+        document.getElementById("cancelEditAttemptBtn").addEventListener("click", () => {
+          state.editingAttemptId = null;
+          document.getElementById("cancelEditAttemptBtn").style.display = "none";
+        });
+
+        // Export / Import
+        document.getElementById("exportDataBtn").addEventListener("click", () => {
+          document.getElementById("jsonIoBox").value = JSON.stringify(buildExportObject(), null, 2);
+          document.getElementById("importStatusMsg").textContent = "Exported JSON to box.";
+        });
+
+        document.getElementById("copyJsonBtn").addEventListener("click", () => {
+          copyWithFallback(
+            document.getElementById("jsonIoBox").value,
+            document.getElementById("jsonIoBox"),
+            document.getElementById("importStatusMsg")
+          );
+        });
+
+        document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+          const text = document.getElementById("jsonIoBox").value || JSON.stringify(buildExportObject(), null, 2);
+          try {
+            const blob = new Blob([text], { type: "application/json;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `enarsi-lab-studio-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            document.getElementById("importStatusMsg").textContent = "Downloaded JSON backup.";
+          } catch (err) {
+            document.getElementById("importStatusMsg").textContent = "Download blocked here. Use Copy JSON instead.";
+          }
+        });
+
+        function parseJsonBox() {
+          const status = document.getElementById("importStatusMsg");
+          const raw = document.getElementById("jsonIoBox").value.trim();
+          if (!raw) { status.textContent = "Paste JSON first."; return null; }
+          try {
+            const obj = JSON.parse(raw);
+            const err = validateImportData(obj);
+            if (err) { status.textContent = err; return null; }
+            return obj;
+          } catch (e) {
+            status.textContent = "Malformed JSON: " + e.message;
+            return null;
+          }
+        }
+
+        document.getElementById("importMergeBtn").addEventListener("click", () => {
+          const obj = parseJsonBox();
+          if (!obj) return;
+          mergeStateFromObject(obj, false);
+          syncInputsFromState();
+          saveStorage();
+          document.getElementById("importStatusMsg").textContent = "Merged JSON data.";
+        });
+
+        document.getElementById("importReplaceBtn").addEventListener("click", () => {
+          const obj = parseJsonBox();
+          if (!obj) return;
+          document.getElementById("replaceConfirmBox").style.display = "flex";
+        });
+
+        document.getElementById("confirmReplaceBtn").addEventListener("click", () => {
+          const obj = parseJsonBox();
+          document.getElementById("replaceConfirmBox").style.display = "none";
+          if (!obj) return;
+          mergeStateFromObject(obj, true);
+          syncInputsFromState();
+          saveStorage();
+          document.getElementById("importStatusMsg").textContent = "Replaced data.";
+        });
+
+        document.getElementById("cancelReplaceBtn").addEventListener("click", () => {
+          document.getElementById("replaceConfirmBox").style.display = "none";
+        });
+      }
+
+      window.addEventListener("error", (ev) => {
+        showGlobalError("Error caught: " + (ev.message || "Unexpected error") + ". Other controls remain usable.");
+      });
+
+      try {
+        loadStorage();
+        bindEvents();
+        syncInputsFromState();
+      } catch (err) {
+        showGlobalError("Initialization error: " + err.message);
+      }
+    })();
+  </script>
+</body>
+</html>
