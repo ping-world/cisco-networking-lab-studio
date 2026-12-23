@@ -452,10 +452,50 @@
       padding: 7px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
+      background: var(--bg-card-alt);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-sky);
+      color: var(--text-primary);
+    }
+    .btn-sm {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
     .btn-primary {
       background: linear-gradient(135deg, var(--pw-blue), var(--pw-violet));
       border-color: var(--pw-blue);
       color: #F5F7FF;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: var(--glow-blue);
+      color: #F5F7FF;
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, #00A8D6, var(--pw-blue));
+      border-color: var(--pw-cyan);
+      color: #F5F7FF;
+    }
+    .btn-teal:hover { filter: brightness(1.08); color: #F5F7FF; }
+    .btn-danger { background: transparent; border-color: var(--fail-border); color: var(--fail-text); }
+    .btn-danger:hover { background: var(--fail-bg); border-color: var(--fail-text); color: var(--fail-text); }
+
+    select option, select optgroup {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+    select optgroup {
+      font-weight: 700;
+      color: var(--accent-sky);
     }
     .btn-primary:hover {
       filter: brightness(1.08);
@@ -516,13 +556,142 @@
     .hidden { display: none !important; }
 
     /* ==========================================================================
-       HIERARCHICAL TECHNOLOGY LIBRARY
+       CASCADING TECHNOLOGY & SUBTOPIC SELECTOR
        ========================================================================== */
-    .lib-controls {
+    .cascade-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1.2fr 1.4fr;
+      gap: 10px;
       margin-bottom: 10px;
+    }
+    @media (max-width: 820px) { .cascade-grid { grid-template-columns: 1fr; } }
+
+    .quick-search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .quick-search-results {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      max-height: 240px;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      z-index: 40;
+      padding: 4px;
+    }
+    .qs-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 7px 10px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .qs-item:hover {
+      background: var(--accent-soft);
+      border-color: rgba(41, 155, 255, 0.35);
+    }
+    .qs-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .fav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      margin-top: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+    }
+    .fav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fav-pill:hover {
+      background: rgba(251, 191, 36, 0.22);
+    }
+
+    .crumb-bar {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+    }
+    .crumb-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(41, 155, 255, 0.4);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .crumb-star {
+      background: none; border: none; color: var(--text-muted);
+      font-size: 0.9rem; cursor: pointer; padding: 0 2px;
+    }
+    .crumb-star.fav { color: #fbbf24; }
+    .crumb-remove {
+      background: none; border: none; color: var(--fail-text);
+      font-weight: 700; font-size: 0.95rem; cursor: pointer; padding: 0 3px;
+    }
+
+    .custom-panel {
+      margin-top: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      overflow: hidden;
+    }
+    .custom-panel-toggle {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--bg-card-alt);
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .custom-panel-body {
+      padding: 12px;
+      border-top: 1px solid var(--border-color);
     }
     @media (max-width: 820px) { .lib-controls { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 520px) { .lib-controls { grid-template-columns: 1fr; } }
@@ -1077,40 +1246,81 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <h2 class="card-title">C. Hierarchical Cisco Technology &amp; Subtopic Library</h2>
-                <p class="card-sub">Select individual subtopics for focused labs, or combine multiple subtopics for integrated scenarios.</p>
+                <h2 class="card-title">C. Technology &amp; Subtopic Selection</h2>
+                <p class="card-sub">Choose a Main Topic and Subtopic from the cascading dropdowns, or use Quick Search to jump directly to any subtopic.</p>
               </div>
-              <div class="btn-row">
-                <button type="button" class="btn btn-sm btn-teal" id="openCustomTopicBtn">+ Add Custom Topic/Subtopic</button>
-                <button type="button" class="btn btn-sm" id="selectAllVisibleBtn">Select All Visible</button>
-                <button type="button" class="btn btn-sm btn-danger" id="clearSelectedBtn">Clear Selections</button>
+              <span class="badge badge-info" id="selectedCountBadge">0 selected</span>
+            </div>
+
+            <!-- Quick Search -->
+            <div class="quick-search-wrap">
+              <label class="field-label" for="libQuickSearch">Quick Search (Jump to any Topic &rarr; Subtopic in 1 click)</label>
+              <input type="text" id="libQuickSearch" placeholder="Type to search e.g., Administrative Distance, Route Reflector, MPLS L3VPN, HSRP..." autocomplete="off">
+              <div id="quickSearchResults" class="quick-search-results hidden"></div>
+            </div>
+
+            <!-- Cascading Dropdowns -->
+            <div class="cascade-grid">
+              <div class="field" style="margin-bottom: 0;">
+                <label class="field-label" for="catDropdown">1. Category (Optional Filter)</label>
+                <select id="catDropdown"></select>
+              </div>
+              <div class="field" style="margin-bottom: 0;">
+                <label class="field-label" for="topicDropdown">2. Main Topic / Technology</label>
+                <select id="topicDropdown"></select>
+              </div>
+              <div class="field" style="margin-bottom: 0;">
+                <label class="field-label" for="subtopicDropdown">3. Subtopic</label>
+                <select id="subtopicDropdown"></select>
               </div>
             </div>
 
-            <div class="lib-controls">
-              <input type="text" id="libSearchInput" placeholder="Search categories, technologies, or subtopics...">
-              <select id="libCertFilter">
-                <option value="ALL">All Certifications</option>
-                <option value="CCNA">CCNA</option>
-                <option value="CCNP">CCNP</option>
-                <option value="CCIE">CCIE</option>
-              </select>
-              <select id="libCatFilter">
-                <option value="ALL">All Categories (A–J)</option>
-              </select>
-              <select id="libSourceFilter">
-                <option value="ALL">All Sources &amp; Stars</option>
-                <option value="FAV">Favourites Only</option>
-                <option value="BUILTIN">Built-in Cisco Library</option>
-                <option value="CUSTOM">Custom User Topics</option>
-              </select>
+            <!-- Action Buttons -->
+            <div class="btn-row" style="margin-top: 10px;">
+              <button type="button" class="btn btn-primary btn-sm" id="addSubtopicBtn">+ Add Subtopic</button>
+              <button type="button" class="btn btn-teal btn-sm" id="addEntireTopicBtn">Add Entire Topic</button>
+              <button type="button" class="btn btn-sm" id="toggleFavCurrentBtn">&#9733; Favourite</button>
+              <button type="button" class="btn btn-sm btn-danger" id="clearSelectedBtn">Clear All</button>
             </div>
 
-            <div id="libTreeContainer" class="lib-tree"></div>
+            <!-- Favourites Quick-Add Bar -->
+            <div id="favBarWrap" class="fav-bar hidden">
+              <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Favourites:</span>
+              <div id="favBarList" class="btn-row" style="gap: 6px;"></div>
+            </div>
 
+            <!-- Selected Subtopics Chip Tray -->
             <div class="field-label" style="margin-top: 12px;">Selected Subtopics (<span id="selectedCountLabel">0</span>)</div>
             <div id="selectedCrumbBar" class="crumb-bar">
-              <span style="font-size: 0.82rem; color: var(--text-muted);">No subtopics selected yet. Expand a category and tick one or more subtopics.</span>
+              <span style="font-size: 0.82rem; color: var(--text-muted);">No subtopics selected yet. Pick a Main Topic and Subtopic above.</span>
+            </div>
+
+            <!-- Collapsible Custom Topics & Subtopics Manager -->
+            <div class="custom-panel">
+              <button type="button" class="custom-panel-toggle" id="customPanelToggle">
+                <span>&#9656; Manage Custom Topics &amp; Subtopics</span>
+                <span class="badge badge-teal" id="customTopicCountBadge">0 custom</span>
+              </button>
+              <div id="customPanelBody" class="custom-panel-body hidden">
+                <div class="grid-3">
+                  <div class="field">
+                    <label class="field-label" for="customCatInput">Category Name</label>
+                    <input type="text" id="customCatInput" value="Custom Topics">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="customTopicInput">Main Topic Name</label>
+                    <input type="text" id="customTopicInput" placeholder="e.g., Segment Routing">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="customSubsInput">Subtopics (comma-separated)</label>
+                    <input type="text" id="customSubsInput" placeholder="e.g., SR-MPLS, Prefix-SID, TI-LFA">
+                  </div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-sm btn-teal" id="saveCustomTopicBtn">Add Custom Topic</button>
+                </div>
+                <div id="customTopicsList" style="margin-top: 10px;"></div>
+              </div>
             </div>
           </div>
 
@@ -1355,11 +1565,51 @@
       "use strict";
 
       /* ========================================================================
-         1. BUILT-IN HIERARCHICAL CISCO TECHNOLOGY & SUBTOPIC LIBRARY (A–J)
+         1. STORAGE KEYS, CONSTANTS & PRESETS
+         ======================================================================== */
+      var STORAGE_KEYS = {
+        THEME: "pw_cnls_theme_v2",
+        STATE: "pw_cnls_state_v2",
+        FAVS: "pw_cnls_favs_v2",
+        CUSTOM_LIB: "pw_cnls_custom_lib_v2",
+        HISTORY: "pw_cnls_history_v2"
+      };
+
+      var SEED_WORDS = [
+        "BGP", "OSPF", "EIGRP", "MPLS", "LDP", "VRF", "DMVPN", "IPSEC",
+        "NEXUS", "CATALYST", "PREFIX", "SUBNET", "ROUTER", "SWITCH",
+        "TRUNK", "ETHER", "PACKET", "FRAME", "TUNNEL", "POLICY"
+      ];
+
+      var DIFFICULTY_META = {
+        Beginner: { min: 2, max: 3, rec: 2 },
+        Easy:     { min: 3, max: 4, rec: 3 },
+        Medium:   { min: 4, max: 5, rec: 4 },
+        Hard:     { min: 6, max: 7, rec: 6 },
+        Expert:   { min: 7, max: 10, rec: 8 }
+      };
+
+      var IMAGE_PATTERN_PRESETS = {
+        "Cisco IOL Layer 3": "^Ethernet[0-9]+/[0-9]+$",
+        "Cisco IOL Layer 2": "^Ethernet[0-9]+/[0-9]+$",
+        "Cisco IOSv": "^GigabitEthernet0/[0-9]+$",
+        "Cisco IOSvL2": "^GigabitEthernet[0-9]+/[0-9]+$",
+        "Cisco CSR1000v": "^GigabitEthernet[0-9]+$",
+        "Cisco Catalyst 8000v": "^GigabitEthernet[0-9]+$",
+        "Cisco NX-OSv": "^Ethernet1/[0-9]+$",
+        "Cisco ASAv": "^GigabitEthernet0/[0-9]+$",
+        "Cisco FTDv": "^GigabitEthernet0/[0-9]+$",
+        "Cisco IOS XRv": "^GigabitEthernet0/0/0/[0-9]+$",
+        "Wireless Controller / AP": "^GigabitEthernet[0-9]+(/[0-9]+)?$",
+        "Other Cisco Image": "^(Ethernet|GigabitEthernet|FastEthernet)[0-9]+(/[0-9]+)*$"
+      };
+
+      /* ========================================================================
+         2. HIERARCHICAL CISCO TECHNOLOGY & SUBTOPIC LIBRARY (CATEGORIES A–J)
          ======================================================================== */
       var BUILTIN_LIBRARY = [
         {
-          id: "cat-routing", code: "A", name: "Routing technologies", builtin: true,
+          id: "cat-a", code: "A", name: "Routing technologies", builtin: true,
           topics: [
             {
               id: "top-bgp", name: "BGP", certs: ["CCNP", "CCIE"], builtin: true,
@@ -1385,35 +1635,36 @@
                 "OSPF neighbour states", "OSPF network types", "DR and BDR election", "OSPF areas",
                 "Backbone area", "Stub areas", "Totally stubby areas", "NSSA", "Totally NSSA",
                 "Area Border Routers", "Autonomous System Boundary Routers", "Router ID",
-                "OSPF Administrative Distance", "OSPF cost", "Reference bandwidth", "Interface cost",
-                "OSPF priority", "Network statements", "Passive interfaces", "Loopback advertisements",
-                "Default route advertisement", "Route summarisation", "Inter-area routing",
-                "External route types", "Type 1 and Type 2 external routes", "LSA types",
-                "LSA flooding", "OSPF authentication", "OSPF filtering", "Prefix suppression",
-                "Virtual links", "OSPF redistribution", "OSPF route selection", "OSPF convergence",
-                "OSPF troubleshooting"
+                "OSPF Administrative Distance", "OSPF cost", "Reference bandwidth",
+                "Interface cost", "OSPF priority", "Network statements", "Passive interfaces",
+                "Loopback advertisements", "Default route advertisement", "Route summarisation",
+                "Inter-area routing", "External route types", "Type 1 and Type 2 external routes",
+                "LSA types", "LSA flooding", "OSPF authentication", "OSPF filtering",
+                "Prefix suppression", "Virtual links", "OSPF redistribution",
+                "OSPF route selection", "OSPF convergence", "OSPF troubleshooting"
               ]
             },
             {
               id: "top-eigrp", name: "EIGRP", certs: ["CCNP", "CCIE"], builtin: true,
               subtopics: [
-                "EIGRP fundamentals", "Classic configuration", "Named mode", "Neighbour establishment",
-                "EIGRP packet types", "DUAL algorithm", "Successor and feasible successor",
-                "Feasibility condition", "Feasible distance", "Reported distance",
-                "EIGRP metric calculation", "K-values", "Administrative Distance", "Passive interfaces",
-                "Authentication", "Unequal-cost load balancing", "Variance", "Route summarisation",
-                "Manual summarisation", "Stub routing", "EIGRP filtering", "EIGRP redistribution",
-                "EIGRP IPv4", "EIGRP IPv6", "EIGRP troubleshooting"
+                "EIGRP fundamentals", "Classic configuration", "Named mode",
+                "Neighbour establishment", "EIGRP packet types", "DUAL algorithm",
+                "Successor and feasible successor", "Feasibility condition", "Feasible distance",
+                "Reported distance", "EIGRP metric calculation", "K-values",
+                "Administrative Distance", "Passive interfaces", "Authentication",
+                "Unequal-cost load balancing", "Variance", "Route summarisation",
+                "Manual summarisation", "Stub routing", "EIGRP filtering",
+                "EIGRP redistribution", "EIGRP IPv4", "EIGRP IPv6", "EIGRP troubleshooting"
               ]
             },
             {
-              id: "top-static-dyn", name: "Static and dynamic routing", certs: ["CCNA", "CCNP"], builtin: true,
+              id: "top-static-dyn", name: "Static and dynamic routing", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
               subtopics: [
-                "Static routes", "Default routes", "Floating static routes", "Recursive static routes",
-                "Fully specified static routes", "IPv4 routing table", "IPv6 routing table",
-                "Longest Prefix Match", "Administrative Distance", "Route selection",
-                "Equal-cost multipath", "Routing convergence", "Route tracking", "Object tracking",
-                "IP SLA integration", "Routing troubleshooting"
+                "Static routes", "Default routes", "Floating static routes",
+                "Recursive static routes", "Fully specified static routes", "IPv4 routing table",
+                "IPv6 routing table", "Longest Prefix Match", "Administrative Distance",
+                "Route selection", "Equal-cost multipath", "Routing convergence",
+                "Route tracking", "Object tracking", "IP SLA integration", "Routing troubleshooting"
               ]
             },
             {
@@ -1431,7 +1682,7 @@
           ]
         },
         {
-          id: "cat-switching", code: "B", name: "Switching technologies", builtin: true,
+          id: "cat-b", code: "B", name: "Switching technologies", builtin: true,
           topics: [
             {
               id: "top-vlan", name: "VLANs and trunking", certs: ["CCNA", "CCNP"], builtin: true,
@@ -1452,7 +1703,7 @@
               ]
             },
             {
-              id: "top-etherchannel", name: "EtherChannel", certs: ["CCNA", "CCNP"], builtin: true,
+              id: "top-ether", name: "EtherChannel", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
               subtopics: [
                 "EtherChannel fundamentals", "Static EtherChannel", "PAgP", "LACP",
                 "Port-channel configuration", "Layer 2 EtherChannel", "Layer 3 EtherChannel",
@@ -1477,10 +1728,10 @@
           ]
         },
         {
-          id: "cat-ip", code: "C", name: "IPv4 and IPv6", builtin: true,
+          id: "cat-c", code: "C", name: "IPv4 and IPv6", builtin: true,
           topics: [
             {
-              id: "top-ip-addr", name: "IPv4 and IPv6 Addressing & Routing", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
+              id: "top-ipv4v6", name: "IPv4 and IPv6 Addressing & Routing", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
               subtopics: [
                 "IPv4 addressing", "IPv4 subnetting", "VLSM", "CIDR", "Supernetting",
                 "IPv4 summarisation", "Private addressing", "Public addressing", "IPv6 addressing",
@@ -1494,7 +1745,7 @@
           ]
         },
         {
-          id: "cat-vpn", code: "D", name: "VPN and WAN technologies", builtin: true,
+          id: "cat-d", code: "D", name: "VPN and WAN technologies", builtin: true,
           topics: [
             {
               id: "top-mpls", name: "MPLS", certs: ["CCNP", "CCIE"], builtin: true,
@@ -1516,47 +1767,49 @@
             {
               id: "top-ipsec", name: "IPsec VPN", certs: ["CCNP", "CCIE"], builtin: true,
               subtopics: [
-                "IPsec fundamentals", "IKEv1", "IKEv2", "ISAKMP concepts", "Security associations",
-                "Transform sets", "Crypto maps", "Tunnel interfaces", "Site-to-site VPN",
-                "GRE over IPsec", "VTI", "IPsec troubleshooting"
+                "IPsec fundamentals", "IKEv1", "IKEv2", "ISAKMP concepts",
+                "Security associations", "Transform sets", "Crypto maps", "Tunnel interfaces",
+                "Site-to-site VPN", "GRE over IPsec", "VTI", "IPsec troubleshooting"
               ]
             }
           ]
         },
         {
-          id: "cat-sec", code: "E", name: "Network security", builtin: true,
+          id: "cat-e", code: "E", name: "Network security", builtin: true,
           topics: [
             {
-              id: "top-netsec", name: "Network Security Controls", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
+              id: "top-netsec", name: "Cisco Network Security", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
               subtopics: [
-                "Standard ACLs", "Extended ACLs", "Named ACLs", "ACL placement", "Time-based ACLs",
-                "Reflexive ACL concepts", "uRPF", "AAA", "TACACS+", "RADIUS", "Local authentication",
-                "SSH", "Device hardening", "Control Plane Policing", "Control Plane Protection",
-                "IPv6 First Hop Security", "DHCP snooping", "Dynamic ARP Inspection",
-                "IP Source Guard", "Port security", "802.1X", "Security troubleshooting"
+                "Standard ACLs", "Extended ACLs", "Named ACLs", "ACL placement",
+                "Time-based ACLs", "Reflexive ACL concepts", "uRPF", "AAA", "TACACS+", "RADIUS",
+                "Local authentication", "SSH", "Device hardening", "Control Plane Policing",
+                "Control Plane Protection", "IPv6 First Hop Security", "DHCP snooping",
+                "Dynamic ARP Inspection", "IP Source Guard", "Port security", "802.1X",
+                "Security troubleshooting"
               ]
             }
           ]
         },
         {
-          id: "cat-svc", code: "F", name: "Infrastructure services", builtin: true,
+          id: "cat-f", code: "F", name: "Infrastructure services", builtin: true,
           topics: [
             {
-              id: "top-services", name: "Core Infrastructure Services & QoS", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
+              id: "top-services", name: "Infrastructure Services & QoS", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
               subtopics: [
-                "DHCPv4", "DHCPv6", "DHCP relay", "DNS", "NAT", "PAT", "Static NAT", "Dynamic NAT",
-                "NTP", "SNMPv2c", "SNMPv3", "Syslog", "Logging", "IP SLA", "Object tracking",
-                "NetFlow", "Flexible NetFlow", "SPAN", "RSPAN", "ERSPAN", "QoS", "Classification",
-                "Marking", "Policing", "Shaping", "Congestion management", "Congestion avoidance"
+                "DHCPv4", "DHCPv6", "DHCP relay", "DNS", "NAT", "PAT", "Static NAT",
+                "Dynamic NAT", "NTP", "SNMPv2c", "SNMPv3", "Syslog", "Logging", "IP SLA",
+                "Object tracking", "NetFlow", "Flexible NetFlow", "SPAN", "RSPAN", "ERSPAN",
+                "QoS", "Classification", "Marking", "Policing", "Shaping",
+                "Congestion management", "Congestion avoidance"
               ]
             }
           ]
         },
         {
-          id: "cat-wireless", code: "G", name: "Wireless networking", builtin: true,
+          id: "cat-g", code: "G", name: "Wireless networking", builtin: true,
           topics: [
             {
-              id: "top-wireless", name: "Enterprise Wireless LANs", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
+              id: "top-wireless", name: "Wireless Networking", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
               subtopics: [
                 "Wireless fundamentals", "WLAN architecture", "Access points",
                 "Wireless LAN controllers", "CAPWAP", "SSID configuration", "VLAN mapping",
@@ -1567,10 +1820,10 @@
           ]
         },
         {
-          id: "cat-auto", code: "H", name: "Cisco automation and programmability", builtin: true,
+          id: "cat-h", code: "H", name: "Cisco automation and programmability", builtin: true,
           topics: [
             {
-              id: "top-automation", name: "Automation, APIs & Controllers", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
+              id: "top-auto", name: "Automation & Programmability", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
               subtopics: [
                 "Network automation fundamentals", "REST APIs", "RESTCONF", "NETCONF", "YANG",
                 "JSON", "XML", "Python fundamentals", "Python network automation", "Ansible",
@@ -1583,24 +1836,24 @@
           ]
         },
         {
-          id: "cat-ha", code: "I", name: "High availability and infrastructure architecture", builtin: true,
+          id: "cat-i", code: "I", name: "High availability and infrastructure architecture", builtin: true,
           topics: [
             {
-              id: "top-ha", name: "Resilience & Fast Convergence", certs: ["CCNP", "CCIE"], builtin: true,
+              id: "top-ha", name: "High Availability & Resilience", certs: ["CCNP", "CCIE"], builtin: true,
               subtopics: [
-                "Redundancy design", "Gateway redundancy", "Routing convergence", "Link redundancy",
-                "Device redundancy", "Stateful switchover concepts", "Nonstop forwarding concepts",
-                "Graceful restart", "BFD", "Fast convergence", "Failure detection",
-                "Network resilience", "High-availability troubleshooting"
+                "Redundancy design", "Gateway redundancy", "Routing convergence",
+                "Link redundancy", "Device redundancy", "Stateful switchover concepts",
+                "Nonstop forwarding concepts", "Graceful restart", "BFD", "Fast convergence",
+                "Failure detection", "Network resilience", "High-availability troubleshooting"
               ]
             }
           ]
         },
         {
-          id: "cat-plat", code: "J", name: "Cisco platform-specific labs", builtin: true,
+          id: "cat-j", code: "J", name: "Cisco platform-specific labs", builtin: true,
           topics: [
             {
-              id: "top-platforms", name: "Cisco Operating Systems & Hardware", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
+              id: "top-platforms", name: "Cisco Platform Families", certs: ["CCNA", "CCNP", "CCIE"], builtin: true,
               subtopics: [
                 "Cisco IOS", "Cisco IOS XE", "Cisco IOS XR", "Cisco NX-OS", "Cisco ASA",
                 "Cisco FTD", "Cisco Catalyst switching", "Cisco Nexus switching",
@@ -1611,146 +1864,93 @@
         }
       ];
 
-      var DIFFICULTY_META = {
-        Beginner: { min: 2, max: 3, rec: 2, faults: 1 },
-        Easy:     { min: 3, max: 4, rec: 3, faults: 2 },
-        Medium:   { min: 4, max: 5, rec: 4, faults: 3 },
-        Hard:     { min: 6, max: 7, rec: 6, faults: 4 },
-        Expert:   { min: 7, max: 10, rec: 7, faults: 5 }
-      };
-
-      var IMAGE_PATTERN_PRESETS = {
-        "Cisco IOL Layer 3": "^Ethernet[0-9]+/[0-9]+$",
-        "Cisco IOL Layer 2": "^Ethernet[0-9]+/[0-9]+$",
-        "Cisco IOSv": "^GigabitEthernet[0-9]+/[0-9]+$",
-        "Cisco IOSvL2": "^GigabitEthernet[0-9]+/[0-9]+$",
-        "Cisco CSR1000v": "^GigabitEthernet[0-9]+$",
-        "Cisco Catalyst 8000v": "^GigabitEthernet[0-9]+$",
-        "Cisco NX-OSv": "^Ethernet[0-9]+/[0-9]+$",
-        "Cisco ASAv": "^GigabitEthernet[0-9]+/[0-9]+$",
-        "Cisco FTDv": "^GigabitEthernet[0-9]+/[0-9]+$",
-        "Cisco IOS XRv": "^GigabitEthernet0/0/0/[0-9]+$",
-        "Wireless Controller / AP": "^GigabitEthernet[0-9]+/[0-9]+$",
-        "Other Cisco Image": "^(Ethernet|GigabitEthernet|FastEthernet)[0-9]+(/[0-9]+)*$"
-      };
-
-      var SEED_WORDS = [
-        "amber", "atlas", "beacon", "cedar", "cobalt", "copper", "delta", "ember",
-        "falcon", "flint", "granite", "harbor", "indigo", "jasper", "kestrel", "lumen",
-        "marble", "nexus", "obsidian", "onyx", "prism", "quartz", "ridge", "saffron",
-        "slate", "summit", "timber", "topaz", "vector", "verge", "zephyr", "zenith"
-      ];
-
       /* ========================================================================
-         2. BUILT-IN SAMPLE LABS (CCNA, CCNP, CCIE)
+         3. BUILT-IN SAMPLE LABS (CCNA, CCNP, CCIE)
          ======================================================================== */
+      var FENCE = "\x60\x60\x60";
       var SAMPLE_LABS = {
         ccna: [
-          "# Lab Title: CCNA Inter-VLAN Routing, Single-Area OSPF & DHCPv4",
-          "Certification: CCNA",
-          "Technology: Switching technologies -> VLANs and trunking (Router-on-a-stick); Routing -> OSPF (OSPFv2); Infrastructure services -> DHCPv4",
-          "Lab Type: Practice Lab",
-          "Difficulty: Easy",
+          "# CCNA Single-Area OSPFv2 & Access Switch Practice Lab",
+          "**Certification Level**: CCNA",
+          "**Technology Track**: OSPF fundamentals, VLANs and trunking",
+          "**Difficulty**: Easy",
+          "**Lab Type**: Practice Lab",
           "",
           "## Learning Objectives",
-          "- Configure VLANs 10 and 20 and an 802.1Q trunk on SW1.",
-          "- Configure Router-on-a-Stick subinterfaces and DHCPv4 pools on R1.",
-          "- Establish an OSPFv2 Area 0 adjacency between R1 and R2.",
+          "- Configure single-area OSPFv2 between HQ and Branch routers.",
+          "- Verify VLAN 10 access connectivity and default gateway reachability.",
           "",
-          "## Topology Description",
-          "SW1 connects to R1 over Ethernet0/0 using an 802.1Q trunk. R1 connects to R2 over Ethernet0/1 using 10.12.0.0/30.",
+          "## Tasks",
+          "1. Configure OSPF process 10 on R1 and R2 advertising transit and loopback prefixes in Area 0.",
+          "2. Ensure SW1 has VLAN 10 created and reachable via SVI Vlan10.",
           "",
-          "## IP Addressing Table",
-          "| Device | Interface | IP Address | Subnet Mask |",
-          "| R1 | Ethernet0/1 | 10.12.0.1 | 255.255.255.252 |",
-          "| R2 | Ethernet0/0 | 10.12.0.2 | 255.255.255.252 |",
-          "| R1 | Loopback0 | 10.255.0.1 | 255.255.255.255 |",
-          "| R2 | Loopback0 | 10.255.0.2 | 255.255.255.255 |",
+          "## Verification Commands",
+          "show ip ospf neighbor",
+          "show ip route ospf",
+          "ping 10.255.0.2 source Loopback0",
+          "",
+          "## Expected Results",
+          "R1 and R2 form a FULL OSPF adjacency and exchange Loopback0 /32 prefixes.",
           "",
           "## Device Configurations",
-          "```ios",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname R1",
-          "ip dhcp excluded-address 192.168.10.1 192.168.10.10",
-          "ip dhcp pool VLAN10",
-          " network 192.168.10.0 255.255.255.0",
-          " default-router 192.168.10.1",
           "interface Loopback0",
           " ip address 10.255.0.1 255.255.255.255",
           "interface Ethernet0/0",
+          " description Link to R2",
+          " ip address 10.10.12.1 255.255.255.252",
           " no shutdown",
-          "interface Ethernet0/0.10",
-          " encapsulation dot1Q 10",
-          " ip address 192.168.10.1 255.255.255.0",
           "interface Ethernet0/1",
-          " ip address 10.12.0.1 255.255.255.252",
+          " description Link to SW1",
+          " ip address 10.10.10.1 255.255.255.0",
           " no shutdown",
-          "router ospf 1",
-          " router-id 10.255.0.1",
-          " network 10.12.0.0 0.0.0.3 area 0",
-          " network 10.255.0.1 0.0.0.0 area 0",
           "end",
-          "```",
-          "```ios",
+          FENCE,
+          "",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname R2",
           "interface Loopback0",
           " ip address 10.255.0.2 255.255.255.255",
           "interface Ethernet0/0",
-          " ip address 10.12.0.2 255.255.255.252",
+          " description Link to R1",
+          " ip address 10.10.12.2 255.255.255.252",
           " no shutdown",
-          "router ospf 1",
-          " router-id 10.255.0.2",
-          " network 10.12.0.0 0.0.0.3 area 0",
-          " network 10.255.0.2 0.0.0.0 area 0",
           "end",
-          "```",
-          "```ios",
+          FENCE,
+          "",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname SW1",
           "vlan 10",
           " name USERS",
-          "vlan 20",
-          " name VOICE",
-          "interface Ethernet0/0",
-          " switchport trunk encapsulation dot1q",
-          " switchport mode trunk",
-          " switchport trunk allowed vlan 10,20",
-          " no shutdown",
           "interface Ethernet0/1",
+          " description Uplink to R1",
           " switchport mode access",
           " switchport access vlan 10",
           " no shutdown",
+          "interface Vlan10",
+          " ip address 10.10.10.2 255.255.255.0",
+          " no shutdown",
+          "ip default-gateway 10.10.10.1",
           "end",
-          "```",
-          "",
-          "## Tasks",
-          "1. Verify 802.1Q trunking between SW1 and R1.",
-          "2. Confirm OSPFv2 neighbor state FULL between R1 and R2.",
-          "3. Verify DHCPv4 pool bindings and reachability to 10.255.0.2.",
-          "",
-          "## Verification Commands",
-          "- show interfaces trunk",
-          "- show ip ospf neighbor",
-          "- show ip route ospf",
-          "- show ip dhcp pool",
-          "",
-          "## Expected Results",
-          "R1 and R2 form a FULL OSPF adjacency on 10.12.0.0/30 and exchange Loopback0 /32 routes.",
+          FENCE,
           "",
           "## Platform Limitations",
-          "Tested syntax targets Cisco IOL Layer 3 and IOL Layer 2 in Cisco Modeling Labs (CML).",
+          "Tested mechanically only. Confirm Cisco IOL L2/L3 feature parity in Cisco CML.",
           "",
           "NODES",
-          "R1 | Cisco IOL Layer 3 | Branch Router",
-          "R2 | Cisco IOL Layer 3 | Core Router",
-          "SW1 | Cisco IOL Layer 2 | Access Switch",
+          "R1 | iol-xe-l3 | Core Router",
+          "R2 | iol-xe-l3 | Branch Router",
+          "SW1 | iol-xe-l2 | Access Switch",
           "LINKS",
-          "R1 | Ethernet0/1 | 10.12.0.1/30 | R2 | Ethernet0/0 | 10.12.0.2/30",
-          "R1 | Ethernet0/0 | 192.168.10.1/24 | SW1 | Ethernet0/0 | 192.168.10.2/24",
+          "R1 | Ethernet0/0 | 10.10.12.1/30 | R2 | Ethernet0/0 | 10.10.12.2/30",
+          "R1 | Ethernet0/1 | 10.10.10.1/24 | SW1 | Ethernet0/1 | 10.10.10.2/24",
           "LOOPBACKS",
           "R1 | Loopback0 | 10.255.0.1/32",
           "R2 | Loopback0 | 10.255.0.2/32",
@@ -1759,432 +1959,354 @@
         ].join("\n"),
 
         ccnp: [
-          "# Lab Title: CCNP BGP Administrative Distance, Local Preference & Route Maps Troubleshooting",
-          "Certification: CCNP",
-          "Technology: Routing -> BGP (BGP Administrative Distance, Local Preference, AS Path, Route maps)",
-          "Lab Type: Troubleshooting Lab",
-          "Difficulty: Medium",
+          "# CCNP Enterprise BGP & OSPF Troubleshooting Lab",
+          "**Certification Level**: CCNP",
+          "**Technology Track**: BGP (Next-hop-self, Route maps), OSPF (Passive interfaces)",
+          "**Difficulty**: Medium",
+          "**Lab Type**: Troubleshooting Lab",
           "",
           "## Learning Objectives",
-          "- Diagnose eBGP vs iBGP peering and next-hop-self behaviour.",
-          "- Troubleshoot Local Preference and Route Map outbound/inbound policy.",
-          "- Resolve BGP Administrative Distance conflict with a competing static route.",
+          "- Diagnose broken iBGP next-hop reachability across an OSPF transit core.",
+          "- Identify OSPF adjacency failures caused by passive transit interfaces.",
+          "- Verify eBGP inbound route-map filtering.",
           "",
-          "## Topology Description",
-          "AS 65100 contains R1, R2, and R3 running OSPFv2 Area 0 internally and iBGP. R1 peers eBGP with R4 (AS 65200); R2 peers eBGP with R5 (AS 65300).",
+          "## Tickets",
+          "1. Ticket 1: R4 receives the external ISP prefix from R1 in its BGP table, but the route is not installed as best/valid.",
+          "2. Ticket 2: R2 fails to form an OSPF adjacency with R4 on Ethernet0/1.",
+          "3. Ticket 3: R1 does not receive prefix 198.51.100.0/24 from ISP router R5.",
+          "",
+          "## Verification Commands",
+          "show ip ospf neighbor",
+          "show ip bgp summary",
+          "show ip bgp",
+          "",
+          "## Expected Results",
+          "All OSPF links reach FULL state and R4 installs R5's advertised prefix with a reachable next hop.",
           "",
           "## Device Configurations",
-          "```ios",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname R1",
           "interface Loopback0",
           " ip address 10.255.1.1 255.255.255.255",
           "interface Ethernet0/0",
-          " ip address 10.12.1.1 255.255.255.252",
+          " ip address 10.20.12.1 255.255.255.252",
           " no shutdown",
           "interface Ethernet0/1",
-          " ip address 10.13.1.1 255.255.255.252",
+          " ip address 10.20.13.1 255.255.255.252",
           " no shutdown",
           "interface Ethernet0/2",
-          " ip address 172.16.14.1 255.255.255.252",
+          " ip address 10.20.15.1 255.255.255.252",
           " no shutdown",
           "router ospf 1",
-          " network 10.12.1.0 0.0.0.3 area 0",
-          " network 10.13.1.0 0.0.0.3 area 0",
+          " network 10.20.12.0 0.0.0.3 area 0",
+          " network 10.20.13.0 0.0.0.3 area 0",
           " network 10.255.1.1 0.0.0.0 area 0",
-          "route-map SET_LP permit 10",
-          " set local-preference 200",
           "router bgp 65100",
-          " bgp router-id 10.255.1.1",
-          " neighbor 10.255.1.2 remote-as 65100",
-          " neighbor 10.255.1.2 update-source Loopback0",
-          " neighbor 10.255.1.2 next-hop-self",
-          " neighbor 10.255.1.3 remote-as 65100",
-          " neighbor 10.255.1.3 update-source Loopback0",
-          " neighbor 172.16.14.2 remote-as 65200",
-          " neighbor 172.16.14.2 route-map SET_LP in",
+          " neighbor 10.20.15.2 remote-as 65200",
+          " neighbor 10.255.1.4 remote-as 65100",
+          " neighbor 10.255.1.4 update-source Loopback0",
           "end",
-          "```",
-          "```ios",
+          FENCE,
+          "",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname R2",
           "interface Loopback0",
           " ip address 10.255.1.2 255.255.255.255",
           "interface Ethernet0/0",
-          " ip address 10.12.1.2 255.255.255.252",
+          " ip address 10.20.12.2 255.255.255.252",
           " no shutdown",
           "interface Ethernet0/1",
-          " ip address 10.23.1.1 255.255.255.252",
-          " no shutdown",
-          "interface Ethernet0/2",
-          " ip address 172.16.25.1 255.255.255.252",
+          " ip address 10.20.24.1 255.255.255.252",
           " no shutdown",
           "router ospf 1",
-          " network 10.12.1.0 0.0.0.3 area 0",
-          " network 10.23.1.0 0.0.0.3 area 0",
+          " passive-interface Ethernet0/1",
+          " network 10.20.12.0 0.0.0.3 area 0",
+          " network 10.20.24.0 0.0.0.3 area 0",
           " network 10.255.1.2 0.0.0.0 area 0",
-          "router bgp 65100",
-          " bgp router-id 10.255.1.2",
-          " neighbor 10.255.1.1 remote-as 65100",
-          " neighbor 10.255.1.1 update-source Loopback0",
-          " neighbor 10.255.1.3 remote-as 65100",
-          " neighbor 10.255.1.3 update-source Loopback0",
-          " neighbor 172.16.25.2 remote-as 65300",
           "end",
-          "```",
-          "```ios",
+          FENCE,
+          "",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname R3",
           "interface Loopback0",
           " ip address 10.255.1.3 255.255.255.255",
           "interface Ethernet0/0",
-          " ip address 10.13.1.2 255.255.255.252",
+          " ip address 10.20.13.2 255.255.255.252",
           " no shutdown",
           "interface Ethernet0/1",
-          " ip address 10.23.1.2 255.255.255.252",
+          " ip address 10.20.34.1 255.255.255.252",
           " no shutdown",
-          "ip route 198.51.100.0 255.255.255.0 10.23.1.1 15",
           "router ospf 1",
-          " network 10.13.1.0 0.0.0.3 area 0",
-          " network 10.23.1.0 0.0.0.3 area 0",
+          " network 10.20.13.0 0.0.0.3 area 0",
+          " network 10.20.34.0 0.0.0.3 area 0",
           " network 10.255.1.3 0.0.0.0 area 0",
-          "router bgp 65100",
-          " bgp router-id 10.255.1.3",
-          " neighbor 10.255.1.1 remote-as 65100",
-          " neighbor 10.255.1.1 update-source Loopback0",
-          " neighbor 10.255.1.2 remote-as 65100",
-          " neighbor 10.255.1.2 update-source Loopback0",
           "end",
-          "```",
-          "```ios",
+          FENCE,
+          "",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname R4",
           "interface Loopback0",
-          " ip address 198.51.100.1 255.255.255.255",
+          " ip address 10.255.1.4 255.255.255.255",
           "interface Ethernet0/0",
-          " ip address 172.16.14.2 255.255.255.252",
+          " ip address 10.20.24.2 255.255.255.252",
           " no shutdown",
-          "router bgp 65200",
-          " bgp router-id 198.51.100.1",
-          " neighbor 172.16.14.1 remote-as 65100",
-          " network 198.51.100.1 mask 255.255.255.255",
+          "interface Ethernet0/1",
+          " ip address 10.20.34.2 255.255.255.252",
+          " no shutdown",
+          "router ospf 1",
+          " network 10.20.24.0 0.0.0.3 area 0",
+          " network 10.20.34.0 0.0.0.3 area 0",
+          " network 10.255.1.4 0.0.0.0 area 0",
+          "router bgp 65100",
+          " neighbor 10.255.1.1 remote-as 65100",
+          " neighbor 10.255.1.1 update-source Loopback0",
           "end",
-          "```",
-          "```ios",
+          FENCE,
+          "",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname R5",
           "interface Loopback0",
-          " ip address 203.0.113.1 255.255.255.255",
+          " ip address 10.255.1.5 255.255.255.255",
           "interface Ethernet0/0",
-          " ip address 172.16.25.2 255.255.255.252",
+          " ip address 10.20.15.2 255.255.255.252",
           " no shutdown",
-          "router bgp 65300",
-          " bgp router-id 203.0.113.1",
-          " neighbor 172.16.25.1 remote-as 65100",
-          " network 203.0.113.1 mask 255.255.255.255",
+          "route-map ISP_OUT deny 10",
+          "router bgp 65200",
+          " network 10.255.1.5 mask 255.255.255.255",
+          " neighbor 10.20.15.1 remote-as 65100",
+          " neighbor 10.20.15.1 route-map ISP_OUT out",
           "end",
-          "```",
-          "",
-          "## Tasks",
-          "1. Ticket 1: R3 does not install the iBGP route for 198.51.100.1/32 learned from R1.",
-          "2. Ticket 2: R3 routes traffic for 198.51.100.0/24 via R2 instead of R1 despite higher Local Preference.",
-          "3. Ticket 3: R1 does not advertise 203.0.113.1/32 with a reachable next-hop to R3.",
-          "",
-          "## Verification Commands",
-          "- show ip bgp summary",
-          "- show ip bgp 198.51.100.1/32",
-          "- show ip route 198.51.100.1",
-          "",
-          "## Expected Results",
-          "R3 selects R1 as the best path for 198.51.100.1/32 via iBGP with Local Preference 200.",
+          FENCE,
           "",
           "## Answer Key",
-          "- Ticket 1: Add 'neighbor 10.255.1.3 next-hop-self' on R1.",
-          "- Ticket 2: Remove or raise AD of the static route on R3 (AD 15 beats eBGP/iBGP).",
-          "- Ticket 3: Add 'neighbor 10.255.1.3 next-hop-self' on R2.",
+          "- Ticket 1: Add 'neighbor 10.255.1.4 next-hop-self' under router bgp 65100 on R1.",
+          "- Ticket 2: Remove 'passive-interface Ethernet0/1' under router ospf 1 on R2.",
+          "- Ticket 3: Change 'route-map ISP_OUT deny 10' to 'route-map ISP_OUT permit 10' on R5.",
           "",
           "NODES",
-          "R1 | Cisco IOL Layer 3 | AS65100 Edge 1",
-          "R2 | Cisco IOL Layer 3 | AS65100 Edge 2",
-          "R3 | Cisco IOL Layer 3 | AS65100 Core",
-          "R4 | Cisco IOL Layer 3 | ISP-A",
-          "R5 | Cisco IOL Layer 3 | ISP-B",
+          "R1 | iol-xe-l3 | HQ Border Router",
+          "R2 | iol-xe-l3 | Core Router 1",
+          "R3 | iol-xe-l3 | Core Router 2",
+          "R4 | iol-xe-l3 | Branch Edge Router",
+          "R5 | iol-xe-l3 | External ISP Router",
           "LINKS",
-          "R1 | Ethernet0/0 | 10.12.1.1/30 | R2 | Ethernet0/0 | 10.12.1.2/30",
-          "R1 | Ethernet0/1 | 10.13.1.1/30 | R3 | Ethernet0/0 | 10.13.1.2/30",
-          "R2 | Ethernet0/1 | 10.23.1.1/30 | R3 | Ethernet0/1 | 10.23.1.2/30",
-          "R1 | Ethernet0/2 | 172.16.14.1/30 | R4 | Ethernet0/0 | 172.16.14.2/30",
-          "R2 | Ethernet0/2 | 172.16.25.1/30 | R5 | Ethernet0/0 | 172.16.25.2/30",
+          "R1 | Ethernet0/0 | 10.20.12.1/30 | R2 | Ethernet0/0 | 10.20.12.2/30",
+          "R1 | Ethernet0/1 | 10.20.13.1/30 | R3 | Ethernet0/0 | 10.20.13.2/30",
+          "R2 | Ethernet0/1 | 10.20.24.1/30 | R4 | Ethernet0/0 | 10.20.24.2/30",
+          "R3 | Ethernet0/1 | 10.20.34.1/30 | R4 | Ethernet0/1 | 10.20.34.2/30",
+          "R1 | Ethernet0/2 | 10.20.15.1/30 | R5 | Ethernet0/0 | 10.20.15.2/30",
           "LOOPBACKS",
           "R1 | Loopback0 | 10.255.1.1/32",
           "R2 | Loopback0 | 10.255.1.2/32",
           "R3 | Loopback0 | 10.255.1.3/32",
-          "R4 | Loopback0 | 198.51.100.1/32",
-          "R5 | Loopback0 | 203.0.113.1/32",
+          "R4 | Loopback0 | 10.255.1.4/32",
+          "R5 | Loopback0 | 10.255.1.5/32",
           "FAULTS",
-          "R1 | BGP | Missing next-hop-self toward R3",
-          "R3 | Routing | Static route AD 15 overrides BGP",
-          "R2 | BGP | Missing next-hop-self toward R3",
+          "R1 | BGP | Missing next-hop-self toward iBGP peer R4",
+          "R2 | OSPF | Passive-interface enabled on core transit Ethernet0/1",
+          "R5 | BGP | Outbound route-map denies advertised prefixes",
           "END"
         ].join("\n"),
 
         ccie: [
-          "# Lab Title: CCIE Integrated MPLS L3VPN, MP-BGP VPNv4, OSPF Core & BFD",
-          "Certification: CCIE",
-          "Technology: VPN -> MPLS (MPLS L3VPN, MP-BGP VPNv4, LDP, VRF configuration); High availability -> BFD",
-          "Lab Type: Integrated Scenario",
-          "Difficulty: Expert",
+          "# CCIE MPLS L3VPN with MP-BGP Route Reflector Integrated Lab",
+          "**Certification Level**: CCIE",
+          "**Technology Track**: MPLS L3VPN, LDP, MP-BGP VPNv4, Route Reflectors",
+          "**Difficulty**: Expert",
+          "**Lab Type**: Integrated Scenario",
           "",
           "## Learning Objectives",
-          "- Build an MPLS LDP core across PE1, P1, P2, PE2, and RR1 with OSPF Area 0 and BFD.",
-          "- Configure MP-BGP VPNv4 route reflection on RR1 for VRF CUST_A.",
-          "- Provide end-to-end CE1-to-CE2 IPv4 reachability across the MPLS L3VPN backbone.",
+          "- Build an MPLS LDP core with OSPF IGP across P1, P2, PE1, PE2, and RR1.",
+          "- Deploy VPNv4 Route Reflection on RR1 and VRF CUST_A between CE1 and CE2.",
+          "",
+          "## Tasks",
+          "1. Verify LDP label bindings across the provider backbone.",
+          "2. Confirm VPNv4 prefix exchange between PE1 and PE2 via RR1.",
+          "3. Verify end-to-end ping between CE1 Loopback0 and CE2 Loopback0.",
+          "",
+          "## Verification Commands",
+          "show mpls ldp neighbor",
+          "show bgp vpnv4 unicast all summary",
+          "show ip route vrf CUST_A",
           "",
           "## Device Configurations",
-          "```ios",
+          FENCE + "ios",
+          "enable",
+          "configure terminal",
+          "hostname P1",
+          "mpls ip",
+          "interface Loopback0",
+          " ip address 10.255.2.1 255.255.255.255",
+          "interface Ethernet0/0",
+          " ip address 10.30.1.2 255.255.255.252",
+          " mpls ip",
+          " no shutdown",
+          "interface Ethernet0/1",
+          " ip address 10.30.2.1 255.255.255.252",
+          " mpls ip",
+          " no shutdown",
+          "interface Ethernet0/2",
+          " ip address 10.30.4.1 255.255.255.252",
+          " mpls ip",
+          " no shutdown",
+          "end",
+          FENCE,
+          "",
+          FENCE + "ios",
+          "enable",
+          "configure terminal",
+          "hostname P2",
+          "mpls ip",
+          "interface Loopback0",
+          " ip address 10.255.2.2 255.255.255.255",
+          "interface Ethernet0/0",
+          " ip address 10.30.2.2 255.255.255.252",
+          " mpls ip",
+          " no shutdown",
+          "interface Ethernet0/1",
+          " ip address 10.30.3.1 255.255.255.252",
+          " mpls ip",
+          " no shutdown",
+          "interface Ethernet0/2",
+          " ip address 10.30.5.1 255.255.255.252",
+          " mpls ip",
+          " no shutdown",
+          "end",
+          FENCE,
+          "",
+          FENCE + "ios",
+          "enable",
+          "configure terminal",
+          "hostname RR1",
+          "interface Loopback0",
+          " ip address 10.255.2.3 255.255.255.255",
+          "interface Ethernet0/0",
+          " ip address 10.30.4.2 255.255.255.252",
+          " no shutdown",
+          "interface Ethernet0/1",
+          " ip address 10.30.5.2 255.255.255.252",
+          " no shutdown",
+          "router bgp 65000",
+          " neighbor 10.255.2.4 remote-as 65000",
+          " neighbor 10.255.2.4 update-source Loopback0",
+          " neighbor 10.255.2.5 remote-as 65000",
+          " neighbor 10.255.2.5 update-source Loopback0",
+          " address-family vpnv4",
+          "  neighbor 10.255.2.4 activate",
+          "  neighbor 10.255.2.4 route-reflector-client",
+          "  neighbor 10.255.2.5 activate",
+          "  neighbor 10.255.2.5 route-reflector-client",
+          " end",
+          FENCE,
+          "",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname PE1",
           "vrf definition CUST_A",
           " rd 65000:100",
-          " route-target export 65000:100",
-          " route-target import 65000:100",
+          " route-target both 65000:100",
           " address-family ipv4",
-          " exit-address-family",
           "interface Loopback0",
-          " ip address 10.0.0.1 255.255.255.255",
-          " ipv6 address 2001:db8:ff::1/128",
+          " ip address 10.255.2.4 255.255.255.255",
           "interface Ethernet0/0",
-          " ip address 10.1.1.1 255.255.255.252",
+          " ip address 10.30.1.1 255.255.255.252",
           " mpls ip",
-          " bfd interval 100 min_rx 100 multiplier 3",
           " no shutdown",
           "interface Ethernet0/1",
           " vrf forwarding CUST_A",
-          " ip address 192.168.101.1 255.255.255.252",
+          " ip address 10.30.10.1 255.255.255.252",
           " no shutdown",
-          "router ospf 1",
-          " network 10.0.0.1 0.0.0.0 area 0",
-          " network 10.1.1.0 0.0.0.3 area 0",
-          " bfd all-interfaces",
-          "router bgp 65000",
-          " neighbor 10.0.0.5 remote-as 65000",
-          " neighbor 10.0.0.5 update-source Loopback0",
-          " address-family vpnv4",
-          "  neighbor 10.0.0.5 activate",
-          "  neighbor 10.0.0.5 send-community extended",
-          " address-family ipv4 vrf CUST_A",
-          "  neighbor 192.168.101.2 remote-as 65101",
           "end",
-          "```",
-          "```ios",
-          "enable",
-          "configure terminal",
-          "hostname P1",
-          "interface Loopback0",
-          " ip address 10.0.0.2 255.255.255.255",
-          "interface Ethernet0/0",
-          " ip address 10.1.1.2 255.255.255.252",
-          " mpls ip",
-          " no shutdown",
-          "interface Ethernet0/1",
-          " ip address 10.1.2.1 255.255.255.252",
-          " mpls ip",
-          " no shutdown",
-          "interface Ethernet0/2",
-          " ip address 10.1.5.1 255.255.255.252",
-          " mpls ip",
-          " no shutdown",
-          "router ospf 1",
-          " network 10.0.0.2 0.0.0.0 area 0",
-          " network 10.1.1.0 0.0.0.3 area 0",
-          " network 10.1.2.0 0.0.0.3 area 0",
-          " network 10.1.5.0 0.0.0.3 area 0",
-          "end",
-          "```",
-          "```ios",
-          "enable",
-          "configure terminal",
-          "hostname P2",
-          "interface Loopback0",
-          " ip address 10.0.0.3 255.255.255.255",
-          "interface Ethernet0/0",
-          " ip address 10.1.2.2 255.255.255.252",
-          " mpls ip",
-          " no shutdown",
-          "interface Ethernet0/1",
-          " ip address 10.1.3.1 255.255.255.252",
-          " mpls ip",
-          " no shutdown",
-          "router ospf 1",
-          " network 10.0.0.3 0.0.0.0 area 0",
-          " network 10.1.2.0 0.0.0.3 area 0",
-          " network 10.1.3.0 0.0.0.3 area 0",
-          "end",
-          "```",
-          "```ios",
+          FENCE,
+          "",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname PE2",
           "vrf definition CUST_A",
           " rd 65000:100",
-          " route-target export 65000:100",
-          " route-target import 65000:100",
+          " route-target both 65000:100",
           " address-family ipv4",
-          " exit-address-family",
           "interface Loopback0",
-          " ip address 10.0.0.4 255.255.255.255",
-          " ipv6 address 2001:db8:ff::4/128",
+          " ip address 10.255.2.5 255.255.255.255",
           "interface Ethernet0/0",
-          " ip address 10.1.3.2 255.255.255.252",
+          " ip address 10.30.3.2 255.255.255.252",
           " mpls ip",
           " no shutdown",
           "interface Ethernet0/1",
           " vrf forwarding CUST_A",
-          " ip address 192.168.102.1 255.255.255.252",
+          " ip address 10.30.20.1 255.255.255.252",
           " no shutdown",
-          "router ospf 1",
-          " network 10.0.0.4 0.0.0.0 area 0",
-          " network 10.1.3.0 0.0.0.3 area 0",
-          "router bgp 65000",
-          " neighbor 10.0.0.5 remote-as 65000",
-          " neighbor 10.0.0.5 update-source Loopback0",
-          " address-family vpnv4",
-          "  neighbor 10.0.0.5 activate",
-          "  neighbor 10.0.0.5 send-community extended",
-          " address-family ipv4 vrf CUST_A",
-          "  neighbor 192.168.102.2 remote-as 65102",
           "end",
-          "```",
-          "```ios",
-          "enable",
-          "configure terminal",
-          "hostname RR1",
-          "interface Loopback0",
-          " ip address 10.0.0.5 255.255.255.255",
-          "interface Ethernet0/0",
-          " ip address 10.1.5.2 255.255.255.252",
-          " mpls ip",
-          " no shutdown",
-          "router ospf 1",
-          " network 10.0.0.5 0.0.0.0 area 0",
-          " network 10.1.5.0 0.0.0.3 area 0",
-          "router bgp 65000",
-          " neighbor 10.0.0.1 remote-as 65000",
-          " neighbor 10.0.0.1 update-source Loopback0",
-          " neighbor 10.0.0.4 remote-as 65000",
-          " neighbor 10.0.0.4 update-source Loopback0",
-          " address-family vpnv4",
-          "  neighbor 10.0.0.1 activate",
-          "  neighbor 10.0.0.1 route-reflector-client",
-          "  neighbor 10.0.0.4 activate",
-          "  neighbor 10.0.0.4 route-reflector-client",
-          "end",
-          "```",
-          "```ios",
+          FENCE,
+          "",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname CE1",
           "interface Loopback0",
-          " ip address 172.31.1.1 255.255.255.255",
+          " ip address 192.168.101.1 255.255.255.255",
           "interface Ethernet0/0",
-          " ip address 192.168.101.2 255.255.255.252",
+          " ip address 10.30.10.2 255.255.255.252",
           " no shutdown",
-          "router bgp 65101",
-          " neighbor 192.168.101.1 remote-as 65000",
-          " network 172.31.1.1 mask 255.255.255.255",
           "end",
-          "```",
-          "```ios",
+          FENCE,
+          "",
+          FENCE + "ios",
           "enable",
           "configure terminal",
           "hostname CE2",
           "interface Loopback0",
-          " ip address 172.31.2.1 255.255.255.255",
+          " ip address 192.168.102.1 255.255.255.255",
           "interface Ethernet0/0",
-          " ip address 192.168.102.2 255.255.255.252",
+          " ip address 10.30.20.2 255.255.255.252",
           " no shutdown",
-          "router bgp 65102",
-          " neighbor 192.168.102.1 remote-as 65000",
-          " network 172.31.2.1 mask 255.255.255.255",
           "end",
-          "```",
-          "",
-          "## Tasks",
-          "1. Verify LDP label bindings across PE1-P1-P2-PE2.",
-          "2. Confirm MP-BGP VPNv4 sessions between PE1/PE2 and RR1.",
-          "3. Verify end-to-end ping from CE1 Loopback0 (172.31.1.1) to CE2 Loopback0 (172.31.2.1).",
-          "",
-          "## Verification Commands",
-          "- show mpls ldp neighbor",
-          "- show bgp vpnv4 unicast all summary",
-          "- show ip route vrf CUST_A",
-          "- show bfd neighbors",
-          "",
-          "## Expected Results",
-          "CE1 and CE2 exchange Loopback0 prefixes across the MPLS L3VPN core with two-label MPLS forwarding.",
+          FENCE,
           "",
           "NODES",
-          "PE1 | Cisco IOL Layer 3 | Provider Edge 1",
-          "P1 | Cisco IOL Layer 3 | Provider Core 1",
-          "P2 | Cisco IOL Layer 3 | Provider Core 2",
-          "PE2 | Cisco IOL Layer 3 | Provider Edge 2",
-          "RR1 | Cisco IOL Layer 3 | Route Reflector",
-          "CE1 | Cisco IOL Layer 3 | Customer Site 1",
-          "CE2 | Cisco IOL Layer 3 | Customer Site 2",
+          "P1 | iol-xe-l3 | Provider Core 1",
+          "P2 | iol-xe-l3 | Provider Core 2",
+          "RR1 | iol-xe-l3 | VPNv4 Route Reflector",
+          "PE1 | iol-xe-l3 | Provider Edge West",
+          "PE2 | iol-xe-l3 | Provider Edge East",
+          "CE1 | iol-xe-l3 | Customer Site A",
+          "CE2 | iol-xe-l3 | Customer Site B",
           "LINKS",
-          "PE1 | Ethernet0/0 | 10.1.1.1/30 | P1 | Ethernet0/0 | 10.1.1.2/30",
-          "P1 | Ethernet0/1 | 10.1.2.1/30 | P2 | Ethernet0/0 | 10.1.2.2/30",
-          "P2 | Ethernet0/1 | 10.1.3.1/30 | PE2 | Ethernet0/0 | 10.1.3.2/30",
-          "P1 | Ethernet0/2 | 10.1.5.1/30 | RR1 | Ethernet0/0 | 10.1.5.2/30",
-          "PE1 | Ethernet0/1 | 192.168.101.1/30 | CE1 | Ethernet0/0 | 192.168.101.2/30",
-          "PE2 | Ethernet0/1 | 192.168.102.1/30 | CE2 | Ethernet0/0 | 192.168.102.2/30",
+          "PE1 | Ethernet0/0 | 10.30.1.1/30 | P1 | Ethernet0/0 | 10.30.1.2/30",
+          "P1 | Ethernet0/1 | 10.30.2.1/30 | P2 | Ethernet0/0 | 10.30.2.2/30",
+          "P2 | Ethernet0/1 | 10.30.3.1/30 | PE2 | Ethernet0/0 | 10.30.3.2/30",
+          "P1 | Ethernet0/2 | 10.30.4.1/30 | RR1 | Ethernet0/0 | 10.30.4.2/30",
+          "P2 | Ethernet0/2 | 10.30.5.1/30 | RR1 | Ethernet0/1 | 10.30.5.2/30",
+          "PE1 | Ethernet0/1 | 10.30.10.1/30 | CE1 | Ethernet0/0 | 10.30.10.2/30",
+          "PE2 | Ethernet0/1 | 10.30.20.1/30 | CE2 | Ethernet0/0 | 10.30.20.2/30",
           "LOOPBACKS",
-          "PE1 | Loopback0 | 10.0.0.1/32",
-          "P1 | Loopback0 | 10.0.0.2/32",
-          "P2 | Loopback0 | 10.0.0.3/32",
-          "PE2 | Loopback0 | 10.0.0.4/32",
-          "RR1 | Loopback0 | 10.0.0.5/32",
-          "CE1 | Loopback0 | 172.31.1.1/32",
-          "CE2 | Loopback0 | 172.31.2.1/32",
+          "P1 | Loopback0 | 10.255.2.1/32",
+          "P2 | Loopback0 | 10.255.2.2/32",
+          "RR1 | Loopback0 | 10.255.2.3/32",
+          "PE1 | Loopback0 | 10.255.2.4/32",
+          "PE2 | Loopback0 | 10.255.2.5/32",
+          "CE1 | Loopback0 | 192.168.101.1/32",
+          "CE2 | Loopback0 | 192.168.102.1/32",
           "FAULTS",
           "END"
         ].join("\n")
       };
 
       /* ========================================================================
-         3. APPLICATION STATE & SAFE STORAGE
+         4. APPLICATION STATE & SAFE LOCAL STORAGE
          ======================================================================== */
-      var STORAGE_KEYS = {
-        STATE: "cnls_workspace_v2",
-        HISTORY: "cnls_history_v2",
-        CUSTOM_LIB: "cnls_custom_lib_v2",
-        FAVS: "cnls_favs_v2",
-        THEME: "cnls_theme_v2"
-      };
-
-      function safeGet(key, fallback) {
-        try {
-          var raw = window.localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (e) {
-          return fallback;
-        }
-      }
-
-      function safeSet(key, val) {
-        try {
-          window.localStorage.setItem(key, JSON.stringify(val));
-        } catch (e) {
-          // Storage blocked; continue in memory
-        }
-      }
-
       var state = {
         activeTab: "dashboard",
         theme: "dark",
@@ -2201,20 +2323,19 @@
           scope: "Single-technology lab",
           nodeCount: 4,
           specificScenario: "",
-          selected: {}, // key: "catId|topicId|subName" -> { catName, topicName, subName, cert, difficulty }
-          expandedCats: { "cat-routing": true },
-          expandedTopics: { "top-bgp": true }
+          selected: {}
         },
         favourites: {},
         customLibrary: [],
+        history: [],
         promptText: "",
         pastedText: "",
         parsedLab: null,
         validationReport: null,
         maskAnswers: false,
         topo: {
-          zoom: 1,
           layout: "auto",
+          zoom: 1,
           positions: {},
           showIfaces: true,
           showSubnets: true,
@@ -2223,150 +2344,28 @@
         },
         pdf: {
           lastBlob: null,
-          lastFilename: "cisco-lab-workbook.pdf",
+          lastFilename: "",
           lastPageCount: 0,
           lastByteSize: 0
-        },
-        history: []
+        }
       };
 
-      /* ========================================================================
-         4. UI UTILITIES: TOASTS, MODALS, CLIPBOARD, DOWNLOADS
-         ======================================================================== */
-      function showToast(msg, type) {
-        var stack = document.getElementById("toastStack");
-        var t = document.createElement("div");
-        t.className = "toast " + (type || "info");
-        t.textContent = msg;
-        stack.appendChild(t);
-        setTimeout(function () {
-          if (t.parentNode) t.parentNode.removeChild(t);
-        }, 3200);
-      }
-
-      function openModal(title, bodyText, customNode, buttons) {
-        var modal = document.getElementById("appModal");
-        document.getElementById("modalTitle").textContent = title;
-        document.getElementById("modalBody").textContent = bodyText || "";
-        var customWrap = document.getElementById("modalCustomContent");
-        customWrap.textContent = "";
-        if (customNode) customWrap.appendChild(customNode);
-
-        var actions = document.getElementById("modalActions");
-        actions.textContent = "";
-        (buttons || [{ label: "Close", cls: "btn" }]).forEach(function (b) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = b.cls || "btn";
-          btn.textContent = b.label;
-          btn.addEventListener("click", function () {
-            if (b.onClick) {
-              var keepOpen = b.onClick();
-              if (keepOpen === true) return;
-            }
-            closeModal();
-          });
-          actions.appendChild(btn);
-        });
-        modal.classList.remove("hidden");
-      }
-
-      function closeModal() {
-        document.getElementById("appModal").classList.add("hidden");
-      }
-
-      function copyTextSafe(text, fallbackTextarea) {
-        if (!text || !text.trim()) {
-          showToast("Nothing to copy yet.", "warn");
-          return;
-        }
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          try {
-            navigator.clipboard.writeText(text).then(function () {
-              showToast("Copied to clipboard.", "pass");
-            }).catch(function () {
-              selectFallback(fallbackTextarea);
-            });
-            return;
-          } catch (e) {
-            selectFallback(fallbackTextarea);
-            return;
-          }
-        }
-        selectFallback(fallbackTextarea);
-      }
-
-      function selectFallback(ta) {
-        if (ta) {
-          try {
-            ta.focus();
-            ta.select();
-            ta.setSelectionRange(0, ta.value.length);
-          } catch (e) {}
-        }
-        showToast("Clipboard blocked. Text selected — press Ctrl+C / Cmd+C to copy.", "warn");
-      }
-
-      function downloadBlobSafe(blob, filename) {
+      function safeGet(key, fallback) {
         try {
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
-          showToast("Downloaded " + filename, "pass");
+          var raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
         } catch (e) {
-          showToast("Download blocked in this browser context. Use Copy instead.", "warn");
+          return fallback;
         }
       }
 
-      /* ========================================================================
-         5. NAVIGATION & THEME
-         ======================================================================== */
-      var TAB_TITLES = {
-        dashboard: "Dashboard",
-        builder: "Lab Builder",
-        paste: "Paste Lab & Validation",
-        topology: "Topology Visualisation",
-        pdf: "PDF Export",
-        history: "Lab History"
-      };
-
-      function switchTab(tabId) {
-        state.activeTab = tabId;
-        document.getElementById("topbarTitle").textContent = TAB_TITLES[tabId] || "Cisco Networking Lab Studio";
-
-        var sections = document.querySelectorAll(".tab-section");
-        for (var i = 0; i < sections.length; i++) {
-          sections[i].classList.toggle("hidden", sections[i].id !== "tab-" + tabId);
+      function safeSet(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (e) {
+          return false;
         }
-
-        var sideBtns = document.querySelectorAll("#sidebarNav .nav-btn");
-        for (var s = 0; s < sideBtns.length; s++) {
-          sideBtns[s].classList.toggle("active", sideBtns[s].getAttribute("data-tab") === tabId);
-        }
-
-        var mobBtns = document.querySelectorAll("#mobileNav button");
-        for (var m = 0; m < mobBtns.length; m++) {
-          var isAct = mobBtns[m].getAttribute("data-tab") === tabId;
-          mobBtns[m].classList.toggle("btn-primary", isAct);
-        }
-
-        if (tabId === "dashboard") renderDashboard();
-        if (tabId === "topology") renderTopology();
-        if (tabId === "pdf") syncPdfTabInputs();
-        if (tabId === "history") renderHistory();
-      }
-
-      function applyTheme(theme) {
-        state.theme = theme === "light" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", state.theme);
-        document.getElementById("themeToggleSidebar").textContent = state.theme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme";
-        document.getElementById("themeToggleTop").textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
-        safeSet(STORAGE_KEYS.THEME, state.theme);
       }
 
       function persistWorkspace() {
@@ -2379,52 +2378,179 @@
         updateGlobalBadges();
       }
 
-      function updateGlobalBadges() {
-        var selCount = Object.keys(state.builder.selected).length;
-        document.getElementById("navTopicCount").textContent = String(selCount);
-        document.getElementById("navHistCount").textContent = String(state.history.length);
-        document.getElementById("navNodeCount").textContent = state.parsedLab ? String(state.parsedLab.nodes.length) : "0";
+      /* ========================================================================
+         5. UI UTILITIES (TOASTS, MODALS, CLIPBOARD, DOWNLOADS)
+         ======================================================================== */
+      function showToast(msg, type) {
+        var stack = document.getElementById("toastStack");
+        if (!stack) return;
+        var el = document.createElement("div");
+        el.className = "toast " + (type || "info");
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3400);
+      }
 
-        var vb = document.getElementById("navValBadge");
-        if (!state.validationReport) {
-          vb.textContent = "--";
-        } else {
-          vb.textContent = state.validationReport.failCount === 0 ? "PASS" : (state.validationReport.failCount + " FAIL");
+      function closeModal() {
+        var modal = document.getElementById("appModal");
+        if (modal) modal.classList.add("hidden");
+      }
+
+      function openModal(title, bodyText, customEl, actions) {
+        var modal = document.getElementById("appModal");
+        document.getElementById("modalTitle").textContent = title || "";
+        document.getElementById("modalBody").textContent = bodyText || "";
+        var customWrap = document.getElementById("modalCustomContent");
+        customWrap.textContent = "";
+        if (customEl) customWrap.appendChild(customEl);
+
+        var actWrap = document.getElementById("modalActions");
+        actWrap.textContent = "";
+        (actions || [{ label: "Close", cls: "btn btn-primary" }]).forEach(function (act) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = act.cls || "btn";
+          b.textContent = act.label;
+          b.addEventListener("click", function () {
+            if (typeof act.onClick === "function") act.onClick();
+            closeModal();
+          });
+          actWrap.appendChild(b);
+        });
+        modal.classList.remove("hidden");
+      }
+
+      function copyTextSafe(text, fallbackInputEl) {
+        if (!text || !text.trim()) {
+          showToast("Nothing to copy yet.", "warn");
+          return;
+        }
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast("Copied", "pass");
+            }).catch(function () {
+              if (fallbackInputEl) {
+                fallbackInputEl.focus();
+                fallbackInputEl.select();
+              }
+              showToast("Press and hold to copy", "warn");
+            });
+            return;
+          }
+        } catch (e) {}
+        if (fallbackInputEl) {
+          fallbackInputEl.focus();
+          fallbackInputEl.select();
+        }
+        showToast("Press and hold to copy", "warn");
+      }
+
+      function downloadBlobSafe(blob, filename) {
+        try {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () {
+            if (a.parentNode) a.parentNode.removeChild(a);
+            URL.revokeObjectURL(url);
+          }, 250);
+          showToast("Downloaded " + filename, "pass");
+        } catch (e) {
+          showToast("Download blocked here. Use Copy instead.", "warn");
         }
       }
 
       /* ========================================================================
-         6. DASHBOARD RENDERING
+         6. THEME & NAVIGATION
          ======================================================================== */
-      function renderDashboard() {
+      var TAB_TITLES = {
+        dashboard: "Dashboard",
+        builder: "Lab Builder",
+        paste: "Paste Lab & Validation",
+        topology: "Topology Visualisation",
+        pdf: "PDF Export",
+        history: "Lab History"
+      };
+
+      function applyTheme(theme) {
+        state.theme = theme === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        safeSet(STORAGE_KEYS.THEME, state.theme);
+        var sbBtn = document.getElementById("themeToggleSidebar");
+        var topBtn = document.getElementById("themeToggleTop");
+        if (sbBtn) sbBtn.textContent = state.theme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme";
+        if (topBtn) topBtn.textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
+      }
+
+      function switchTab(tabId) {
+        if (!TAB_TITLES[tabId]) return;
+        state.activeTab = tabId;
+        document.querySelectorAll(".tab-section").forEach(function (sec) {
+          sec.classList.toggle("hidden", sec.id !== "tab-" + tabId);
+        });
+        document.querySelectorAll("#sidebarNav .nav-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+        });
+        document.querySelectorAll("#mobileNav [data-tab]").forEach(function (btn) {
+          var isAct = btn.getAttribute("data-tab") === tabId;
+          btn.classList.toggle("btn-primary", isAct);
+        });
+        document.getElementById("topbarTitle").textContent = TAB_TITLES[tabId];
+
+        if (tabId === "dashboard") renderDashboard();
+        if (tabId === "topology") renderTopology();
+        if (tabId === "pdf") syncPdfTabInputs();
+        if (tabId === "history") renderHistory();
+      }
+
+      /* ========================================================================
+         7. GLOBAL BADGES, DASHBOARD & ENVIRONMENT PROFILE RENDERERS
+         ======================================================================== */
+      function updateGlobalBadges() {
         var selCount = Object.keys(state.builder.selected).length;
-        var valText = !state.validationReport
-          ? "No lab validated yet"
-          : (state.validationReport.failCount === 0 ? "Mechanically validated" : ("FAILED: " + state.validationReport.failCount + " critical problem(s)"));
+        var favCount = Object.keys(state.favourites).length;
+        var nodeCount = state.parsedLab ? state.parsedLab.nodes.length : 0;
+        var histCount = state.history.length;
+        var validatedCount = state.history.filter(function (h) { return h.passed; }).length;
 
-        document.getElementById("dashWorkspaceBanner").textContent =
-          "Active Workspace: " + state.env.platform + " • " + state.builder.cert + " • " +
-          selCount + " subtopic(s) selected • Validation: " + valText;
+        document.getElementById("navTopicCount").textContent = String(selCount);
+        document.getElementById("navNodeCount").textContent = String(nodeCount);
+        document.getElementById("navHistCount").textContent = String(histCount);
+        document.getElementById("navValBadge").textContent = state.validationReport
+          ? (state.validationReport.failCount === 0 ? "PASS" : "FAIL")
+          : "--";
 
-        var validCount = state.history.filter(function (h) { return h.passed; }).length;
-        document.getElementById("kpiSaved").textContent = String(state.history.length);
-        document.getElementById("kpiValidated").textContent = String(validCount);
-        document.getElementById("kpiFavs").textContent = String(Object.keys(state.favourites).length);
+        document.getElementById("kpiSaved").textContent = String(histCount);
+        document.getElementById("kpiValidated").textContent = String(validatedCount);
+        document.getElementById("kpiFavs").textContent = String(favCount);
         document.getElementById("kpiImages").textContent = String(state.env.images.length);
         document.getElementById("kpiPlatformSub").textContent = "Platform: " + state.env.platform;
 
-        var recentWrap = document.getElementById("dashRecentList");
-        recentWrap.textContent = "";
+        var valSummary = state.validationReport ? state.validationReport.verdict : "No lab validated yet";
+        document.getElementById("dashWorkspaceBanner").textContent =
+          "Active Workspace: " + state.env.platform + " • " + state.builder.cert + " • " +
+          selCount + " subtopic(s) selected • " + valSummary + ".";
+      }
+
+      function renderDashboard() {
+        updateGlobalBadges();
+        var wrap = document.getElementById("dashRecentList");
+        wrap.textContent = "";
         if (state.history.length === 0) {
           var p = document.createElement("p");
           p.className = "card-sub";
-          p.textContent = "No saved labs yet. Validate a lab and click 'Save to History' to track your progress.";
-          recentWrap.appendChild(p);
+          p.textContent = "No labs saved yet. Build a prompt, validate a lab, or load one of the sample labs above.";
+          wrap.appendChild(p);
           return;
         }
 
-        var list = state.history.slice(0, 5);
-        list.forEach(function (item) {
+        state.history.slice(0, 5).forEach(function (item) {
           var row = document.createElement("div");
           row.className = "check-row";
           var head = document.createElement("div");
@@ -2432,61 +2558,48 @@
 
           var left = document.createElement("div");
           var title = document.createElement("strong");
-          title.textContent = item.labName + " ";
+          title.textContent = item.labName;
+          var meta = document.createElement("div");
+          meta.className = "card-sub";
+          meta.textContent = item.certification + " • " + item.difficulty + " • " + item.labType + " • " + item.date;
+          left.appendChild(title);
+          left.appendChild(meta);
+
+          var right = document.createElement("div");
+          right.className = "btn-row";
           var badge = document.createElement("span");
           badge.className = "badge " + (item.passed ? "badge-pass" : "badge-fail");
-          badge.textContent = item.statusLabel;
-          var sub = document.createElement("div");
-          sub.className = "card-sub";
-          sub.textContent = item.certification + " • " + item.difficulty + " • " + item.labType + " • " + item.date;
-          left.appendChild(title);
-          left.appendChild(badge);
-          left.appendChild(sub);
+          badge.textContent = item.passed ? "Validated" : "Failed";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-sm btn-primary";
+          btn.textContent = "Reload";
+          btn.addEventListener("click", function () { reloadHistoryItem(item.id); });
+          right.appendChild(badge);
+          right.appendChild(btn);
 
-          var btns = document.createElement("div");
-          btns.className = "btn-row";
-          var bReload = document.createElement("button");
-          bReload.type = "button";
-          bReload.className = "btn btn-sm btn-primary";
-          bReload.textContent = "Reload";
-          bReload.addEventListener("click", function () { reloadHistoryItem(item.id); });
-
-          var bPdf = document.createElement("button");
-          bPdf.type = "button";
-          bPdf.className = "btn btn-sm btn-teal";
-          bPdf.textContent = "Export PDF";
-          bPdf.addEventListener("click", function () {
-            reloadHistoryItem(item.id, true);
-            switchTab("pdf");
-            generateWorkbookPDF(false);
-          });
-
-          btns.appendChild(bReload);
-          btns.appendChild(bPdf);
           head.appendChild(left);
-          head.appendChild(btns);
+          head.appendChild(right);
           row.appendChild(head);
-          recentWrap.appendChild(row);
+          wrap.appendChild(row);
         });
       }
 
-      /* ========================================================================
-         7. ENVIRONMENT PROFILE & IMAGE INVENTORY
-         ======================================================================== */
       function renderImageInventory() {
-        var banner = document.getElementById("envWarningBanner");
-        banner.classList.toggle("hidden", state.env.images.length > 0);
-
+        var warn = document.getElementById("envWarningBanner");
         var wrap = document.getElementById("imageInventoryList");
         wrap.textContent = "";
+        warn.classList.toggle("hidden", state.env.images.length > 0);
+        updateGlobalBadges();
+
         if (state.env.images.length === 0) return;
 
-        var tblWrap = document.createElement("div");
-        tblWrap.className = "table-wrap";
+        var tWrap = document.createElement("div");
+        tWrap.className = "table-wrap";
         var table = document.createElement("table");
         var thead = document.createElement("thead");
         var hr = document.createElement("tr");
-        ["Image Name", "Device Type", "Version", "Interface Pattern", "Notes", "Action"].forEach(function (h) {
+        ["Image Name", "Device Type", "Version", "Interface Pattern", "Action"].forEach(function (h) {
           var th = document.createElement("th");
           th.textContent = h;
           hr.appendChild(th);
@@ -2497,7 +2610,7 @@
         var tbody = document.createElement("tbody");
         state.env.images.forEach(function (img, idx) {
           var tr = document.createElement("tr");
-          [img.name, img.type, img.version || "—", img.pattern, img.caps || "—"].forEach(function (val, cIdx) {
+          [img.name, img.type, img.version || "—", img.pattern].forEach(function (val, cIdx) {
             var td = document.createElement("td");
             if (cIdx === 3) td.className = "mono";
             td.textContent = val;
@@ -2512,28 +2625,42 @@
             state.env.images.splice(idx, 1);
             persistWorkspace();
             renderImageInventory();
-            showToast("Image removed from profile.", "info");
+            showToast("Removed image from profile.", "info");
           });
           tdAct.appendChild(del);
           tr.appendChild(tdAct);
           tbody.appendChild(tr);
         });
         table.appendChild(tbody);
-        tblWrap.appendChild(table);
-        wrap.appendChild(tblWrap);
+        tWrap.appendChild(table);
+        wrap.appendChild(tWrap);
       }
 
       /* ========================================================================
-         8. HIERARCHICAL TECHNOLOGY LIBRARY RENDERING & CUSTOM MANAGER
+         8. CASCADING TECHNOLOGY & SUBTOPIC SELECTOR + CUSTOM MANAGER
          ======================================================================== */
       function getCombinedLibrary() {
         return BUILTIN_LIBRARY.concat(state.customLibrary);
       }
 
-      function populateCategoryFilter() {
-        var sel = document.getElementById("libCatFilter");
+      function findCatAndTopicById(topicId) {
+        var combined = getCombinedLibrary();
+        for (var i = 0; i < combined.length; i++) {
+          var cat = combined[i];
+          for (var j = 0; j < cat.topics.length; j++) {
+            if (cat.topics[j].id === topicId) {
+              return { cat: cat, topic: cat.topics[j] };
+            }
+          }
+        }
+        return null;
+      }
+
+      function populateCategoryDropdown() {
+        var sel = document.getElementById("catDropdown");
         var prev = sel.value || "ALL";
         sel.textContent = "";
+
         var optAll = document.createElement("option");
         optAll.value = "ALL";
         optAll.textContent = "All Categories (A–J + Custom)";
@@ -2545,247 +2672,182 @@
           o.textContent = (cat.code ? cat.code + ". " : "★ ") + cat.name;
           sel.appendChild(o);
         });
-        sel.value = prev;
+
+        sel.value = Array.from(sel.options).some(function (o) { return o.value === prev; }) ? prev : "ALL";
+        populateTopicDropdown();
       }
 
-      function renderLibraryTree() {
-        var container = document.getElementById("libTreeContainer");
-        container.textContent = "";
-
-        var search = (document.getElementById("libSearchInput").value || "").trim().toLowerCase();
-        var certFilter = document.getElementById("libCertFilter").value;
-        var catFilter = document.getElementById("libCatFilter").value;
-        var srcFilter = document.getElementById("libSourceFilter").value;
+      function populateTopicDropdown() {
+        var catVal = document.getElementById("catDropdown").value;
+        var sel = document.getElementById("topicDropdown");
+        var prev = sel.value;
+        sel.textContent = "";
 
         var combined = getCombinedLibrary();
-        var visibleCount = 0;
-
-        combined.forEach(function (cat) {
-          if (catFilter !== "ALL" && cat.id !== catFilter) return;
-
-          var matchedTopics = [];
-          cat.topics.forEach(function (topic) {
-            if (certFilter !== "ALL" && topic.certs.indexOf(certFilter) === -1) return;
-            if (srcFilter === "BUILTIN" && !topic.builtin) return;
-            if (srcFilter === "CUSTOM" && topic.builtin) return;
-
-            var matchedSubs = topic.subtopics.filter(function (sub) {
-              var key = cat.id + "|" + topic.id + "|" + sub;
-              if (srcFilter === "FAV" && !state.favourites[key]) return false;
-              if (!search) return true;
-              return (
-                sub.toLowerCase().indexOf(search) !== -1 ||
-                topic.name.toLowerCase().indexOf(search) !== -1 ||
-                cat.name.toLowerCase().indexOf(search) !== -1
-              );
+        if (catVal === "ALL") {
+          combined.forEach(function (cat) {
+            if (!cat.topics || cat.topics.length === 0) return;
+            var grp = document.createElement("optgroup");
+            grp.label = (cat.code ? cat.code + ". " : "★ ") + cat.name;
+            cat.topics.forEach(function (t) {
+              var o = document.createElement("option");
+              o.value = t.id;
+              o.textContent = t.name + " (" + t.subtopics.length + ")";
+              grp.appendChild(o);
             });
-
-            if (matchedSubs.length > 0) {
-              matchedTopics.push({ topic: topic, subs: matchedSubs });
-            }
+            sel.appendChild(grp);
           });
-
-          if (matchedTopics.length === 0) return;
-          visibleCount++;
-
-          var isCatOpen = Boolean(search || state.builder.expandedCats[cat.id]);
-          var catDiv = document.createElement("div");
-          catDiv.className = "cat-node";
-
-          var catHead = document.createElement("div");
-          catHead.className = "cat-head";
-
-          var catLeft = document.createElement("div");
-          catLeft.className = "cat-head-left";
-          catLeft.textContent = (isCatOpen ? "▾ " : "▸ ") + (cat.code ? cat.code + ". " : "") + cat.name;
-
-          var catRight = document.createElement("div");
-          catRight.className = "btn-row";
-
-          var catBadge = document.createElement("span");
-          catBadge.className = "badge " + (cat.builtin ? "badge-muted" : "badge-teal");
-          catBadge.textContent = cat.builtin ? "Built-in" : "Custom";
-
-          var selCatBtn = document.createElement("button");
-          selCatBtn.type = "button";
-          selCatBtn.className = "btn btn-sm";
-          selCatBtn.textContent = "Select All";
-          selCatBtn.addEventListener("click", function (ev) {
-            ev.stopPropagation();
-            matchedTopics.forEach(function (mt) {
-              mt.subs.forEach(function (sub) {
-                toggleSubtopicSelection(cat, mt.topic, sub, true);
-              });
+        } else {
+          var cat = combined.find(function (c) { return c.id === catVal; });
+          if (cat) {
+            cat.topics.forEach(function (t) {
+              var o = document.createElement("option");
+              o.value = t.id;
+              o.textContent = t.name + " (" + t.subtopics.length + ")";
+              sel.appendChild(o);
             });
-            renderLibraryTree();
-            renderSelectedCrumbs();
-          });
-
-          catRight.appendChild(catBadge);
-          catRight.appendChild(selCatBtn);
-          catHead.appendChild(catLeft);
-          catHead.appendChild(catRight);
-
-          catHead.addEventListener("click", function () {
-            state.builder.expandedCats[cat.id] = !state.builder.expandedCats[cat.id];
-            renderLibraryTree();
-          });
-
-          catDiv.appendChild(catHead);
-
-          if (isCatOpen) {
-            var catBody = document.createElement("div");
-            catBody.className = "cat-body";
-
-            matchedTopics.forEach(function (mt) {
-              var topic = mt.topic;
-              var isTopicOpen = Boolean(search || state.builder.expandedTopics[topic.id]);
-
-              var tDiv = document.createElement("div");
-              tDiv.className = "topic-node";
-
-              var tHead = document.createElement("div");
-              tHead.className = "topic-head";
-
-              var tLeft = document.createElement("div");
-              tLeft.className = "topic-head-left";
-              tLeft.textContent = (isTopicOpen ? "▾ " : "▸ ") + topic.name + " (" + mt.subs.length + ")";
-
-              var tRight = document.createElement("div");
-              tRight.className = "btn-row";
-
-              topic.certs.forEach(function (c) {
-                var cb = document.createElement("span");
-                cb.className = "badge badge-info";
-                cb.textContent = c;
-                tRight.appendChild(cb);
-              });
-
-              var selTopBtn = document.createElement("button");
-              selTopBtn.type = "button";
-              selTopBtn.className = "btn btn-sm";
-              selTopBtn.textContent = "Select All";
-              selTopBtn.addEventListener("click", function (ev) {
-                ev.stopPropagation();
-                mt.subs.forEach(function (sub) {
-                  toggleSubtopicSelection(cat, topic, sub, true);
-                });
-                renderLibraryTree();
-                renderSelectedCrumbs();
-              });
-              tRight.appendChild(selTopBtn);
-
-              if (!topic.builtin) {
-                var delTopBtn = document.createElement("button");
-                delTopBtn.type = "button";
-                delTopBtn.className = "btn btn-sm btn-danger";
-                delTopBtn.textContent = "Delete";
-                delTopBtn.addEventListener("click", function (ev) {
-                  ev.stopPropagation();
-                  deleteCustomTopic(cat.id, topic.id);
-                });
-                tRight.appendChild(delTopBtn);
-              }
-
-              tHead.appendChild(tLeft);
-              tHead.appendChild(tRight);
-              tHead.addEventListener("click", function () {
-                state.builder.expandedTopics[topic.id] = !state.builder.expandedTopics[topic.id];
-                renderLibraryTree();
-              });
-              tDiv.appendChild(tHead);
-
-              if (isTopicOpen) {
-                var tBody = document.createElement("div");
-                tBody.className = "topic-body";
-
-                mt.subs.forEach(function (sub) {
-                  var key = cat.id + "|" + topic.id + "|" + sub;
-                  var isSel = Boolean(state.builder.selected[key]);
-                  var isFav = Boolean(state.favourites[key]);
-
-                  var sItem = document.createElement("div");
-                  sItem.className = "sub-item" + (isSel ? " selected" : "");
-
-                  var sRow = document.createElement("div");
-                  sRow.className = "sub-row";
-
-                  var lbl = document.createElement("label");
-                  lbl.className = "sub-label";
-                  var cb = document.createElement("input");
-                  cb.type = "checkbox";
-                  cb.checked = isSel;
-                  cb.addEventListener("change", function () {
-                    toggleSubtopicSelection(cat, topic, sub, cb.checked);
-                    sItem.classList.toggle("selected", cb.checked);
-                    renderSelectedCrumbs();
-                  });
-                  var span = document.createElement("span");
-                  span.textContent = sub;
-                  lbl.appendChild(cb);
-                  lbl.appendChild(span);
-
-                  var star = document.createElement("button");
-                  star.type = "button";
-                  star.className = "star-btn" + (isFav ? " fav" : "");
-                  star.title = "Toggle Favourite";
-                  star.textContent = isFav ? "★" : "☆";
-                  star.addEventListener("click", function () {
-                    if (state.favourites[key]) {
-                      delete state.favourites[key];
-                    } else {
-                      state.favourites[key] = true;
-                    }
-                    safeSet(STORAGE_KEYS.FAVS, state.favourites);
-                    renderLibraryTree();
-                  });
-
-                  sRow.appendChild(lbl);
-                  sRow.appendChild(star);
-                  sItem.appendChild(sRow);
-                  tBody.appendChild(sItem);
-                });
-
-                tDiv.appendChild(tBody);
-              }
-              catBody.appendChild(tDiv);
-            });
-
-            catDiv.appendChild(catBody);
           }
+        }
 
-          container.appendChild(catDiv);
+        if (prev && Array.from(sel.options).some(function (o) { return o.value === prev; })) {
+          sel.value = prev;
+        }
+        populateSubtopicDropdown();
+      }
+
+      function populateSubtopicDropdown() {
+        var topicId = document.getElementById("topicDropdown").value;
+        var sel = document.getElementById("subtopicDropdown");
+        sel.textContent = "";
+
+        var found = findCatAndTopicById(topicId);
+        if (!found) return;
+
+        var ph = document.createElement("option");
+        ph.value = "";
+        ph.textContent = "— Select a " + found.topic.name + " subtopic (" + found.topic.subtopics.length + ") —";
+        sel.appendChild(ph);
+
+        found.topic.subtopics.forEach(function (sub) {
+          var o = document.createElement("option");
+          o.value = sub;
+          o.textContent = sub;
+          sel.appendChild(o);
         });
+      }
 
-        if (visibleCount === 0) {
-          var empty = document.createElement("div");
-          empty.className = "card-sub";
-          empty.style.padding = "12px";
-          empty.textContent = "No technologies or subtopics match your current search/filter.";
-          container.appendChild(empty);
+      function addSubtopicSelection(cat, topic, subName, silent) {
+        if (!cat || !topic || !subName) return;
+        var key = cat.id + "|" + topic.id + "|" + subName;
+        var existed = Boolean(state.builder.selected[key]);
+        state.builder.selected[key] = {
+          catId: cat.id,
+          topicId: topic.id,
+          catName: cat.name,
+          topicName: topic.name,
+          subName: subName
+        };
+        persistWorkspace();
+        renderSelectedCrumbs();
+        if (!silent) {
+          showToast(existed ? ("Already selected: " + subName) : ("Added: " + topic.name + " → " + subName), existed ? "info" : "pass");
         }
       }
 
-      function toggleSubtopicSelection(cat, topic, subName, forceAdd) {
-        var key = cat.id + "|" + topic.id + "|" + subName;
-        if (forceAdd === true) {
-          state.builder.selected[key] = {
-            catName: cat.name,
-            topicName: topic.name,
-            subName: subName,
-            cert: state.builder.cert,
-            difficulty: state.builder.difficulty
-          };
-        } else if (forceAdd === false) {
-          delete state.builder.selected[key];
+      function toggleFavouriteKey(key, label) {
+        if (state.favourites[key]) {
+          delete state.favourites[key];
+          showToast("Removed from favourites: " + label, "info");
         } else {
-          if (state.builder.selected[key]) delete state.builder.selected[key];
-          else state.builder.selected[key] = {
-            catName: cat.name, topicName: topic.name, subName: subName,
-            cert: state.builder.cert, difficulty: state.builder.difficulty
-          };
+          state.favourites[key] = true;
+          showToast("Saved to favourites: " + label, "pass");
         }
-        persistWorkspace();
+        safeSet(STORAGE_KEYS.FAVS, state.favourites);
+        renderFavouritesBar();
+        renderSelectedCrumbs();
+      }
+
+      function renderFavouritesBar() {
+        var wrap = document.getElementById("favBarWrap");
+        var list = document.getElementById("favBarList");
+        list.textContent = "";
+        var favKeys = Object.keys(state.favourites);
+        if (favKeys.length === 0) {
+          wrap.classList.add("hidden");
+          return;
+        }
+        wrap.classList.remove("hidden");
+
+        favKeys.forEach(function (k) {
+          var parts = k.split("|");
+          if (parts.length < 3) return;
+          var found = findCatAndTopicById(parts[1]);
+          if (!found) return;
+          var subName = parts.slice(2).join("|");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fav-pill";
+          btn.textContent = "★ " + found.topic.name + " → " + subName;
+          btn.title = "Click to add to selected subtopics";
+          btn.addEventListener("click", function () {
+            addSubtopicSelection(found.cat, found.topic, subName, false);
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function renderQuickSearchResults() {
+        var input = document.getElementById("libQuickSearch");
+        var box = document.getElementById("quickSearchResults");
+        var q = (input.value || "").trim().toLowerCase();
+        box.textContent = "";
+        if (!q) {
+          box.classList.add("hidden");
+          return;
+        }
+
+        var matches = [];
+        getCombinedLibrary().forEach(function (cat) {
+          cat.topics.forEach(function (topic) {
+            topic.subtopics.forEach(function (sub) {
+              var hay = (cat.name + " " + topic.name + " " + sub).toLowerCase();
+              if (hay.indexOf(q) !== -1) {
+                matches.push({ cat: cat, topic: topic, sub: sub });
+              }
+            });
+          });
+        });
+
+        if (matches.length === 0) {
+          var empty = document.createElement("div");
+          empty.style.padding = "8px 10px";
+          empty.style.fontSize = "0.82rem";
+          empty.style.color = "var(--text-muted)";
+          empty.textContent = "No matching topics or subtopics.";
+          box.appendChild(empty);
+          box.classList.remove("hidden");
+          return;
+        }
+
+        matches.slice(0, 25).forEach(function (m) {
+          var item = document.createElement("button");
+          item.type = "button";
+          item.className = "qs-item";
+          var left = document.createElement("span");
+          left.textContent = m.topic.name + " → " + m.sub;
+          var right = document.createElement("span");
+          right.className = "qs-meta";
+          right.textContent = "+ Add";
+          item.appendChild(left);
+          item.appendChild(right);
+          item.addEventListener("click", function () {
+            addSubtopicSelection(m.cat, m.topic, m.sub, false);
+            input.value = "";
+            box.classList.add("hidden");
+          });
+          box.appendChild(item);
+        });
+        box.classList.remove("hidden");
       }
 
       function renderSelectedCrumbs() {
@@ -2793,36 +2855,34 @@
         bar.textContent = "";
         var keys = Object.keys(state.builder.selected);
         document.getElementById("selectedCountLabel").textContent = String(keys.length);
+        document.getElementById("selectedCountBadge").textContent = keys.length + " selected";
         updateGlobalBadges();
 
         if (keys.length === 0) {
           var span = document.createElement("span");
           span.style.fontSize = "0.82rem";
           span.style.color = "var(--text-muted)";
-          span.textContent = "No subtopics selected yet. Expand a category and tick one or more subtopics.";
+          span.textContent = "No subtopics selected yet. Pick a Main Topic and Subtopic above.";
           bar.appendChild(span);
           return;
         }
 
         keys.forEach(function (k) {
           var item = state.builder.selected[k];
+          var isFav = Boolean(state.favourites[k]);
           var chip = document.createElement("span");
           chip.className = "crumb-chip";
 
           var txt = document.createElement("span");
-          txt.textContent = state.builder.cert + " → " + item.topicName + " → " + item.subName;
+          txt.textContent = item.topicName + " → " + item.subName;
 
-          var dSel = document.createElement("select");
-          ["Beginner", "Easy", "Medium", "Hard", "Expert"].forEach(function (d) {
-            var o = document.createElement("option");
-            o.value = d;
-            o.textContent = d;
-            if (d === item.difficulty) o.selected = true;
-            dSel.appendChild(o);
-          });
-          dSel.addEventListener("change", function () {
-            item.difficulty = dSel.value;
-            persistWorkspace();
+          var star = document.createElement("button");
+          star.type = "button";
+          star.className = "crumb-star" + (isFav ? " fav" : "");
+          star.textContent = isFav ? "★" : "☆";
+          star.title = "Toggle Favourite";
+          star.addEventListener("click", function () {
+            toggleFavouriteKey(k, item.subName);
           });
 
           var rem = document.createElement("button");
@@ -2833,83 +2893,60 @@
           rem.addEventListener("click", function () {
             delete state.builder.selected[k];
             persistWorkspace();
-            renderLibraryTree();
             renderSelectedCrumbs();
           });
 
           chip.appendChild(txt);
-          chip.appendChild(dSel);
+          chip.appendChild(star);
           chip.appendChild(rem);
           bar.appendChild(chip);
         });
       }
 
-      function openCustomTopicModal() {
-        var wrap = document.createElement("div");
+      function renderCustomTopicsList() {
+        var wrap = document.getElementById("customTopicsList");
+        wrap.textContent = "";
+        var total = 0;
+        state.customLibrary.forEach(function (c) { total += c.topics.length; });
+        document.getElementById("customTopicCountBadge").textContent = total + " custom";
 
-        var f1 = document.createElement("div"); f1.className = "field";
-        var l1 = document.createElement("label"); l1.className = "field-label"; l1.textContent = "Category Name";
-        var i1 = document.createElement("input"); i1.type = "text"; i1.value = "Custom Cisco Labs";
-        f1.appendChild(l1); f1.appendChild(i1);
+        if (total === 0) {
+          var p = document.createElement("div");
+          p.className = "card-sub";
+          p.textContent = "No custom topics added yet. Custom topics are stored separately from the built-in Cisco library.";
+          wrap.appendChild(p);
+          return;
+        }
 
-        var f2 = document.createElement("div"); f2.className = "field";
-        var l2 = document.createElement("label"); l2.className = "field-label"; l2.textContent = "Main Technology Name";
-        var i2 = document.createElement("input"); i2.type = "text"; i2.placeholder = "e.g., Segment Routing or EVPN VXLAN";
-        f2.appendChild(l2); f2.appendChild(i2);
+        state.customLibrary.forEach(function (cat) {
+          cat.topics.forEach(function (t) {
+            var row = document.createElement("div");
+            row.className = "check-row";
+            var head = document.createElement("div");
+            head.className = "check-row-head";
+            var left = document.createElement("div");
+            var title = document.createElement("strong");
+            title.textContent = cat.name + " → " + t.name;
+            var sub = document.createElement("div");
+            sub.className = "card-sub";
+            sub.textContent = "Subtopics: " + t.subtopics.join(", ");
+            left.appendChild(title);
+            left.appendChild(sub);
 
-        var f3 = document.createElement("div"); f3.className = "field";
-        var l3 = document.createElement("label"); l3.className = "field-label"; l3.textContent = "Subtopics (comma-separated)";
-        var i3 = document.createElement("input"); i3.type = "text"; i3.placeholder = "e.g., SR-MPLS fundamentals, Prefix-SID, TI-LFA";
-        f3.appendChild(l3); f3.appendChild(i3);
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn btn-sm btn-danger";
+            del.textContent = "Delete";
+            del.addEventListener("click", function () {
+              deleteCustomTopic(cat.id, t.id);
+            });
 
-        var f4 = document.createElement("div"); f4.className = "field";
-        var l4 = document.createElement("label"); l4.className = "field-label"; l4.textContent = "Certification Level";
-        var s4 = document.createElement("select");
-        ["CCNA", "CCNP", "CCIE"].forEach(function (c) {
-          var o = document.createElement("option"); o.value = c; o.textContent = c;
-          if (c === state.builder.cert) o.selected = true;
-          s4.appendChild(o);
+            head.appendChild(left);
+            head.appendChild(del);
+            row.appendChild(head);
+            wrap.appendChild(row);
+          });
         });
-        f4.appendChild(l4); f4.appendChild(s4);
-
-        wrap.appendChild(f1); wrap.appendChild(f2); wrap.appendChild(f3); wrap.appendChild(f4);
-
-        openModal("Add Custom Topic / Subtopics", "Custom topics are stored separately from the built-in Cisco library.", wrap, [
-          { label: "Cancel", cls: "btn" },
-          {
-            label: "Save Custom Topic", cls: "btn btn-primary",
-            onClick: function () {
-              var catName = i1.value.trim() || "Custom Cisco Labs";
-              var topName = i2.value.trim();
-              var subs = i3.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
-              if (!topName || subs.length === 0) {
-                showToast("Enter a technology name and at least one subtopic.", "warn");
-                return true;
-              }
-              var existingCat = state.customLibrary.find(function (c) { return c.name.toLowerCase() === catName.toLowerCase(); });
-              var newTopic = {
-                id: "ctop-" + Date.now(),
-                name: topName,
-                certs: [s4.value],
-                builtin: false,
-                subtopics: subs
-              };
-              if (existingCat) {
-                existingCat.topics.push(newTopic);
-                state.builder.expandedCats[existingCat.id] = true;
-              } else {
-                var newCat = { id: "ccat-" + Date.now(), code: "", name: catName, builtin: false, topics: [newTopic] };
-                state.customLibrary.push(newCat);
-                state.builder.expandedCats[newCat.id] = true;
-              }
-              state.builder.expandedTopics[newTopic.id] = true;
-              safeSet(STORAGE_KEYS.CUSTOM_LIB, state.customLibrary);
-              populateCategoryFilter();
-              renderLibraryTree();
-              showToast("Custom topic added.", "pass");
-            }
-          }
-        ]);
       }
 
       function deleteCustomTopic(catId, topicId) {
@@ -2924,8 +2961,8 @@
                 return c;
               }).filter(function (c) { return c.topics.length > 0; });
               safeSet(STORAGE_KEYS.CUSTOM_LIB, state.customLibrary);
-              populateCategoryFilter();
-              renderLibraryTree();
+              populateCategoryDropdown();
+              renderCustomTopicsList();
               showToast("Custom topic deleted.", "info");
             }
           }
@@ -2950,7 +2987,7 @@
 
         var selectedLines = keys.map(function (k) {
           var s = state.builder.selected[k];
-          return "- " + state.builder.cert + " -> " + s.catName + " -> " + s.topicName + " -> " + s.subName + " (Difficulty: " + s.difficulty + ")";
+          return "- " + state.builder.cert + " -> " + s.catName + " -> " + s.topicName + " -> " + s.subName;
         }).join("\n");
 
         var imageLines = state.env.images.length > 0
@@ -4471,14 +4508,92 @@
           btn.addEventListener("click", function () {
             var c = btn.getAttribute("data-quick-cert");
             state.builder.cert = c;
-            document.getElementById("libCertFilter").value = c;
             syncBuilderControls();
-            renderLibraryTree();
+            persistWorkspace();
             switchTab("builder");
           });
         });
         document.querySelectorAll("[data-load-sample]").forEach(function (btn) {
-          btn.addEventListener("click", function () { loadSampleLab(btn.getAttribute("data-load-sample")); });
+          btn.addEventListener("click", function () {
+            loadSampleLab(btn.getAttribute("data-load-sample"));
+          });
+        });
+        document.getElementById("appModal").addEventListener("click", function (ev) {
+          if (ev.target === this) closeModal();
+        });
+        // Cascading technology & subtopic dropdowns
+        document.getElementById("catDropdown").addEventListener("change", populateTopicDropdown);
+        document.getElementById("topicDropdown").addEventListener("change", populateSubtopicDropdown);
+        document.getElementById("subtopicDropdown").addEventListener("change", function (e) {
+          var sub = e.target.value;
+          if (!sub) return;
+          var found = findCatAndTopicById(document.getElementById("topicDropdown").value);
+          if (found) addSubtopicSelection(found.cat, found.topic, sub, false);
+        });
+        document.getElementById("addSubtopicBtn").addEventListener("click", function () {
+          var sub = document.getElementById("subtopicDropdown").value;
+          if (!sub) { showToast("Choose a subtopic from the dropdown first.", "warn"); return; }
+          var found = findCatAndTopicById(document.getElementById("topicDropdown").value);
+          if (found) addSubtopicSelection(found.cat, found.topic, sub, false);
+        });
+        document.getElementById("addEntireTopicBtn").addEventListener("click", function () {
+          var found = findCatAndTopicById(document.getElementById("topicDropdown").value);
+          if (!found) return;
+          found.topic.subtopics.forEach(function (sub) {
+            addSubtopicSelection(found.cat, found.topic, sub, true);
+          });
+          showToast("Added all " + found.topic.subtopics.length + " subtopics under " + found.topic.name + ".", "pass");
+        });
+        document.getElementById("toggleFavCurrentBtn").addEventListener("click", function () {
+          var sub = document.getElementById("subtopicDropdown").value;
+          if (!sub) { showToast("Select a subtopic in the dropdown to favourite it.", "warn"); return; }
+          var found = findCatAndTopicById(document.getElementById("topicDropdown").value);
+          if (!found) return;
+          toggleFavouriteKey(found.cat.id + "|" + found.topic.id + "|" + sub, sub);
+        });
+        document.getElementById("clearSelectedBtn").addEventListener("click", function () {
+          state.builder.selected = {};
+          persistWorkspace();
+          renderSelectedCrumbs();
+          showToast("Cleared selected subtopics.", "info");
+        });
+
+        // Quick Search
+        document.getElementById("libQuickSearch").addEventListener("input", renderQuickSearchResults);
+        document.addEventListener("click", function (ev) {
+          var wrap = document.querySelector(".quick-search-wrap");
+          if (wrap && !wrap.contains(ev.target)) {
+            document.getElementById("quickSearchResults").classList.add("hidden");
+          }
+        });
+
+        // Collapsible Custom Topics Manager
+        document.getElementById("customPanelToggle").addEventListener("click", function () {
+          var body = document.getElementById("customPanelBody");
+          var isHidden = body.classList.toggle("hidden");
+          this.querySelector("span").textContent = (isHidden ? "▸ " : "▾ ") + "Manage Custom Topics & Subtopics";
+        });
+        document.getElementById("saveCustomTopicBtn").addEventListener("click", function () {
+          var catName = document.getElementById("customCatInput").value.trim() || "Custom Topics";
+          var topName = document.getElementById("customTopicInput").value.trim();
+          var subs = document.getElementById("customSubsInput").value.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+          if (!topName || subs.length === 0) {
+            showToast("Enter a Main Topic name and at least one comma-separated subtopic.", "warn");
+            return;
+          }
+          var existingCat = state.customLibrary.find(function (c) { return c.name.toLowerCase() === catName.toLowerCase(); });
+          var newTopic = { id: "ctop-" + Date.now(), name: topName, certs: ["CCNA", "CCNP", "CCIE"], builtin: false, subtopics: subs };
+          if (existingCat) {
+            existingCat.topics.push(newTopic);
+          } else {
+            state.customLibrary.push({ id: "ccat-" + Date.now(), code: "", name: catName, builtin: false, topics: [newTopic] });
+          }
+          document.getElementById("customTopicInput").value = "";
+          document.getElementById("customSubsInput").value = "";
+          safeSet(STORAGE_KEYS.CUSTOM_LIB, state.customLibrary);
+          populateCategoryDropdown();
+          renderCustomTopicsList();
+          showToast("Custom topic '" + topName + "' added.", "pass");
         });
 
         // Theme toggles
@@ -4579,27 +4694,6 @@
           persistWorkspace();
         });
         document.getElementById("specificScenarioInput").addEventListener("input", function (e) { state.builder.specificScenario = e.target.value; persistWorkspace(); });
-
-        // Library filters & actions
-        ["libSearchInput", "libCertFilter", "libCatFilter", "libSourceFilter"].forEach(function (id) {
-          document.getElementById(id).addEventListener("input", renderLibraryTree);
-          document.getElementById(id).addEventListener("change", renderLibraryTree);
-        });
-        document.getElementById("openCustomTopicBtn").addEventListener("click", openCustomTopicModal);
-        document.getElementById("clearSelectedBtn").addEventListener("click", function () {
-          state.builder.selected = {};
-          persistWorkspace();
-          renderLibraryTree();
-          renderSelectedCrumbs();
-          showToast("Cleared selected subtopics.", "info");
-        });
-        document.getElementById("selectAllVisibleBtn").addEventListener("click", function () {
-          var cbs = document.querySelectorAll("#libTreeContainer input[type='checkbox']");
-          cbs.forEach(function (cb) {
-            if (!cb.checked) { cb.checked = true; cb.dispatchEvent(new Event("change")); }
-          });
-          showToast("Selected all visible subtopics.", "info");
-        });
 
         // Prompt actions
         document.getElementById("generatePromptBtn").addEventListener("click", function () { buildLabPrompt(false); });
@@ -4767,9 +4861,10 @@
               safeSet(STORAGE_KEYS.FAVS, state.favourites);
               safeSet(STORAGE_KEYS.HISTORY, state.history);
               persistWorkspace();
-              populateCategoryFilter();
+              populateCategoryDropdown();
+              renderCustomTopicsList();
+              renderFavouritesBar();
               renderImageInventory();
-              renderLibraryTree();
               renderHistory();
               renderDashboard();
               showToast("Backup imported successfully.", "pass");
@@ -4821,9 +4916,10 @@
 
         bindEvents();
         syncBuilderControls();
-        populateCategoryFilter();
+        populateCategoryDropdown();
+        renderCustomTopicsList();
+        renderFavouritesBar();
         renderImageInventory();
-        renderLibraryTree();
         renderSelectedCrumbs();
 
         if (state.pastedText.trim()) {
