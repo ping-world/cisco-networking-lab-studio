@@ -3092,11 +3092,24 @@
           blocksFound: { NODES: false, LINKS: false, LOOPBACKS: false, FAULTS: false, END: false }
         };
 
-        // Extract top metadata lines
-        for (var i = 0; i < Math.min(lines.length, 40); i++) {
+        var KNOWN_HEADING_RE = /^(?:(?:\d{1,2})[\.\)]\s*)?(Lab Title|Certification(?:\s+Level)?|Technology(?:\s+Track(?:\s*&\s*Selected Subtopics)?)?|Lab Type|Difficulty|Learning Objectives|Platform and Device Images|Node Inventory|Topology(?:\s+Description)?|Interface Connections|IP Addressing(?:\s+Table)?|Complete Device Configurations|Device Configurations|Configurations|Tasks or Troubleshooting Tickets|Tasks|Tickets|Troubleshooting Tickets|Verification Commands|Expected Results|Troubleshooting Guidance|Answer Key|Platform Limitations|Platform Compatibility Notes|Verification Notes)\s*:?$/i;
+
+        function extractHeadingName(line) {
+          var t = line.trim();
+          var md = t.match(/^#{1,3}\s+(.+)$/);
+          if (md) return md[1].replace(/^\d+[\.\)]\s*/, "").replace(/\*\*/g, "").trim();
+          var known = t.match(KNOWN_HEADING_RE);
+          if (known) return known[1].trim();
+          return null;
+        }
+
+        // Extract top metadata lines (inline Markdown / Key: Value format)
+        for (var i = 0; i < Math.min(lines.length, 45); i++) {
           var ln = lines[i].trim();
           var mTitle = ln.match(/^#+\s*(?:Lab\s+Title\s*:\s*)?(.+)$/i);
-          if (mTitle && parsed.title === "Untitled Cisco Lab") parsed.title = mTitle[1].replace(/\*\*/g, "").trim();
+          if (mTitle && parsed.title === "Untitled Cisco Lab" && !/^Lab\s+Title$/i.test(mTitle[1].trim())) {
+            parsed.title = mTitle[1].replace(/\*\*/g, "").trim();
+          }
           var mCert = ln.match(/^\*?\*?Certification(?:\s+Level)?\*?\*?\s*:\s*(CCNA|CCNP|CCIE)/i);
           if (mCert) parsed.certification = mCert[1].toUpperCase();
           var mTech = ln.match(/^\*?\*?Technology(?:\s+Track)?\*?\*?\s*:\s*(.+)$/i);
@@ -3107,14 +3120,14 @@
           if (mType) parsed.labType = mType[1].replace(/\*\*/g, "").trim();
         }
 
-        // Extract Markdown sections
+        // Extract Markdown and plain-text numbered sections
         var currentSec = "Overview";
         var secBuf = [];
         for (var i = 0; i < lines.length; i++) {
-          var hMatch = lines[i].match(/^#{1,3}\s+(.+)$/);
-          if (hMatch) {
+          var hName = extractHeadingName(lines[i]);
+          if (hName) {
             if (secBuf.length > 0) parsed.sections[currentSec] = secBuf.join("\n").trim();
-            currentSec = hMatch[1].replace(/^\d+[\.\)]\s*/, "").trim();
+            currentSec = hName;
             secBuf = [];
           } else {
             secBuf.push(lines[i]);
@@ -3122,15 +3135,83 @@
         }
         if (secBuf.length > 0) parsed.sections[currentSec] = secBuf.join("\n").trim();
 
-        // Extract fenced code blocks with hostname
-        var codeRegex = /```[a-zA-Z0-9_-]*\n([\s\S]*?)```/g;
+        // Fill metadata from plain-text sections if inline Key: Value format was absent
+        function firstNonEmptyLine(s) {
+          if (!s) return "";
+          var arr = s.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+          return arr[0] || "";
+        }
+        if (parsed.title === "Untitled Cisco Lab" && parsed.sections["Lab Title"]) {
+          parsed.title = firstNonEmptyLine(parsed.sections["Lab Title"]) || parsed.title;
+        }
+        if (parsed.sections["Certification Level"]) {
+          var cm = parsed.sections["Certification Level"].match(/\b(CCNA|CCNP|CCIE)\b/i);
+          if (cm) parsed.certification = cm[1].toUpperCase();
+        }
+        if (parsed.sections["Difficulty"]) {
+          var dm = parsed.sections["Difficulty"].match(/\b(Beginner|Easy|Medium|Hard|Expert)\b/i);
+          if (dm) parsed.difficulty = dm[1];
+        }
+        if (parsed.sections["Lab Type"]) {
+          var lt = firstNonEmptyLine(parsed.sections["Lab Type"]);
+          if (lt) parsed.labType = lt;
+        }
+        if (!parsed.technology && parsed.sections["Technology Track & Selected Subtopics"]) {
+          parsed.technology = firstNonEmptyLine(parsed.sections["Technology Track & Selected Subtopics"]).replace(/^Technology\s+Track\s*:\s*/i, "").trim();
+        }
+        if (!parsed.sections["Tasks"] && parsed.sections["Tasks or Troubleshooting Tickets"]) {
+          parsed.sections["Tasks"] = parsed.sections["Tasks or Troubleshooting Tickets"];
+        }
+
+        // 1) Extract fenced code blocks with hostname
+        var codeRegex = /(?:```|~~~)[a-zA-Z0-9_-]*\n([\s\S]*?)(?:```|~~~)/g;
         var match;
         while ((match = codeRegex.exec(text)) !== null) {
           var block = match[1].trim();
           var hLine = block.match(/^\s*hostname\s+(\S+)/mi);
           if (hLine) {
-            parsed.configs[hLine[1].trim()] = block;
+            var hKey = hLine[1].trim();
+            if (!parsed.configs[hKey]) parsed.configs[hKey] = block;
           }
+        }
+
+        // 2) Fallback: Extract unfenced plain-text device configs (e.g., copied from rendered chat UI)
+        var mrStartIdx = lines.length;
+        for (var k = 0; k < lines.length; k++) {
+          if (/^NODES\s*:?$/i.test(lines[k].trim())) { mrStartIdx = k; break; }
+        }
+        for (var i = 0; i < mrStartIdx; i++) {
+          var hm = lines[i].match(/^\s*hostname\s+([A-Za-z0-9._-]+)\s*$/i);
+          if (!hm) continue;
+          var hostName = hm[1].trim();
+          if (parsed.configs[hostName]) continue;
+
+          // Walk back up to 4 lines to capture leading enable / configure terminal lines
+          var startIdx = i;
+          for (var b = i - 1; b >= Math.max(0, i - 4); b--) {
+            var bt = lines[b].trim();
+            if (!bt) break;
+            if (/^(enable|configure(?:\s+terminal)?|conf\s+t|!)$/i.test(bt)) {
+              startIdx = b;
+            } else {
+              break;
+            }
+          }
+
+          // Walk forward until 'end', next config start, next section heading, or machine-readable block
+          var endIdx = i;
+          for (var f = i + 1; f < mrStartIdx; f++) {
+            var ft = lines[f].trim();
+            if (extractHeadingName(lines[f])) break;
+            if (/^(NODES|LINKS|LOOPBACKS|FAULTS)\s*:?$/i.test(ft)) break;
+            if (/^(enable|configure(?:\s+terminal)?|conf\s+t)$/i.test(ft)) break;
+            if (/^hostname\s+\S+/i.test(ft)) break;
+            endIdx = f;
+            if (/^end$/i.test(ft)) break;
+          }
+
+          parsed.configs[hostName] = lines.slice(startIdx, endIdx + 1).join("\n").trim();
+          i = endIdx;
         }
 
         // Parse machine-readable blocks (supports both | and , delimiters)
@@ -3219,7 +3300,7 @@
 
         if (!parsed.blocksFound.NODES) parsed.parseWarnings.push("NODES block not found.");
         if (!parsed.blocksFound.LINKS) parsed.parseWarnings.push("LINKS block not found.");
-        if (Object.keys(parsed.configs).length === 0) parsed.parseWarnings.push("No fenced Cisco IOS configuration blocks with 'hostname' were detected.");
+        if (Object.keys(parsed.configs).length === 0) parsed.parseWarnings.push("No device configuration blocks with 'hostname <NAME>' were detected.");
 
         return parsed;
       }
